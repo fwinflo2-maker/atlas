@@ -1,0 +1,7 @@
+depuis atlas importer Page
+depuis composants.radio importer Vitrine
+
+
+# `/?vue=pieces` ouvre la radio déjà démontée.
+fonction page(demande):
+    retourner Page(Vitrine(demande.paramètres.obtenir("vue") == "pieces"), titre="La radio qui se démonte")

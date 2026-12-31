@@ -1,0 +1,15 @@
+depuis astres importer durée, nombre
+depuis atlas importer Site
+depuis attentes importer contient, égal
+
+
+fonction test_nombres():
+    égal(nombre(142984), "142 984")
+    égal(nombre(57.9), "57,9")
+    égal(durée(88), "88 jours")
+    égal(durée(4331), "11,9 ans")
+
+
+fonction test_de_près():
+    contient(Site().demander("GET", "/?de=saturne").contenu, "120 536")
+    contient(Site().demander("GET", "/?de=pluton").contenu, "Choisissez une planète")

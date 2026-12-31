@@ -1,0 +1,28 @@
+@font-face { font-family: Archivo; src: url(/police.woff2) format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: block; }
+* { box-sizing: border-box; }
+body { margin: 0; background: #0b0724; color: #f2efff; font: 400 1.0625rem/1.45 Archivo, sans-serif; }
+main { position: relative; min-height: 100vh; outline: none; --marge: clamp(1.25rem, 3.5vw, 3rem); }
+.voute { position: relative; min-height: 100vh; background: radial-gradient(120% 90% at 65% 45%, #2a1a6b, #140b3d 45%, #0b0724 80%); }
+.ciel { position: absolute; inset: 0; }
+h1 { position: absolute; z-index: 1; left: var(--marge); top: 1.6rem; margin: 0; font-size: clamp(3rem, 9.4vw, 9.5rem); font-weight: 800; font-stretch: 66%; line-height: .84; letter-spacing: -.035em; max-width: 4.2em; pointer-events: none; }
+.noms { position: absolute; left: var(--marge); bottom: 2rem; display: grid; }
+button { border: 0; background: none; color: inherit; font: inherit; cursor: pointer; text-align: left; }
+.noms button { min-height: 2.3rem; padding: 0; font-size: 1.45rem; font-stretch: 78%; line-height: 1.2; color: #b9b0ea; transition: color .3s, translate .3s; }
+.noms button:hover { color: #fff; }
+.noms button[aria-pressed=true] { color: #ffc64a; font-weight: 800; translate: .6rem 0; }
+.fiche { position: absolute; right: var(--marge); top: 2rem; width: min(19rem, 60vw); }
+.fiche h2 { margin: 0 0 .5rem; font-size: 2.6rem; font-weight: 800; font-stretch: 70%; line-height: 1; }
+.fiche p { margin: 0 0 .7rem; }
+.fiche span { display: block; font-size: 1.9rem; font-weight: 700; font-stretch: 74%; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.retour { min-height: 2.75rem; padding: 0; color: #ffc64a; text-decoration: underline; text-underline-offset: .3em; }
+.note { position: absolute; right: var(--marge); bottom: 4.6rem; width: min(19rem, 60vw); margin: 0; font-size: .9rem; color: #b9b0ea; pointer-events: none; }
+:focus-visible { outline: 3px solid #ffc64a; outline-offset: 4px; }
+@media (max-width: 52rem) {
+  .noms { grid-template-columns: 1fr 1fr; column-gap: 1.5rem; }
+  .noms button { min-height: 2.75rem; }
+  .fiche { left: var(--marge); right: auto; top: 9rem; width: auto; max-width: 20rem; }
+  .fiche span { font-size: 1.4rem; }
+  .ciel { top: 27rem; bottom: 13rem; }
+  .voute { min-height: 68rem; }
+  .note { position: static; width: auto; padding: 1rem var(--marge) 2rem; }
+}

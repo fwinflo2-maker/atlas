@@ -1,0 +1,34 @@
+@font-face { font-family: Bricolage; src: url(/police.woff2) format("woff2"); font-weight: 200 800; font-display: block; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 500 1.0625rem/1.45 Bricolage, sans-serif; }
+body > header { position: absolute; z-index: 2; padding: 1.75rem clamp(1.25rem, 4vw, 3.5rem); }
+main { position: relative; outline: none; }
+/* Le titre prend l'encre de l'heure, posée par la visite qui le suit. */
+main:has(.visite) { min-height: 100vh; }
+.marque { margin: 0; font-size: 1.4rem; font-weight: 800; letter-spacing: -.03em; }
+h1 { position: absolute; z-index: 2; top: 5rem; left: clamp(1.25rem, 4vw, 3.5rem); max-width: 7.5em; margin: 0; font-size: clamp(2.6rem, 5.9vw, 6rem); font-weight: 800; line-height: .9; letter-spacing: -.055em; pointer-events: none; }
+body:has([style*="fdf3dc"]) { color: #fdf3dc; }
+body:has([style*="16302b"]) { color: #16302b; }
+body:has([style*="3a1424"]) { color: #3a1424; }
+body > header, h1 { transition: color .8s; }
+.visite { position: relative; min-height: 100vh; color: var(--encre); background: linear-gradient(var(--haut), var(--bas)); }
+.maquette { position: absolute; inset: 0; }
+.noms { position: absolute; z-index: 1; right: clamp(1.25rem, 4vw, 3.5rem); top: 1.5rem; display: grid; justify-items: end; gap: .1rem; }
+button { min-height: 2.75rem; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.noms button { padding: .2rem 0; font-size: 1.25rem; font-weight: 600; letter-spacing: -.02em; text-decoration: underline 1px; text-underline-offset: .3em; }
+.noms button[aria-pressed=true] { font-weight: 800; text-decoration-thickness: 4px; text-decoration-color: #ff5a36; }
+.fiche { position: absolute; z-index: 1; left: clamp(1.25rem, 4vw, 3.5rem); bottom: 2rem; }
+.fiche h2 { margin: 0 0 .35rem; font-size: 1.9rem; font-weight: 800; letter-spacing: -.04em; line-height: 1; }
+.fiche p { margin: 0; }
+.prix { font-weight: 800; }
+.heures { position: absolute; z-index: 1; left: 50%; bottom: 2rem; translate: -50%; display: flex; padding: .3rem; border-radius: 1rem; background: #fffaf0; color: #16302b; box-shadow: 0 12px 30px rgb(0 0 0 / .18); }
+.heures button { min-width: 4.4rem; border-radius: .75rem; font-weight: 700; }
+.heures button[aria-pressed=true] { background: #16302b; color: #fffaf0; }
+:focus-visible { outline: 3px solid #ff5a36; outline-offset: 3px; border-radius: .5rem; }
+@media (max-width: 52rem) {
+  h1 { top: 4.5rem; font-size: 2.6rem; }
+  .noms { left: clamp(1.25rem, 4vw, 3.5rem); right: auto; top: auto; bottom: 12.5rem; justify-items: start; grid-template-columns: 1fr 1fr; column-gap: 1.5rem; }
+  .noms button { font-size: 1.05rem; }
+  .fiche { bottom: 6.2rem; }
+  .maquette { bottom: 16.5rem; top: 9rem; }
+}

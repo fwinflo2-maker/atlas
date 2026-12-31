@@ -90,6 +90,48 @@ classe Compteur hérite de Vivant:
 
 L'état voyage dans la page, signé : le visiteur peut le lire et renvoyer un état ancien, pas en inventer un. Une décision qui compte, comme un prix ou un stock, se vérifie dans vos données.
 
+## Scènes 3D
+
+Une scène se décrit en Feron, et le navigateur la dessine avec WebGL.
+
+```python
+depuis atlas importer boîte, cylindre, scène, sphère
+
+scène(
+    "Un arbre sur une pelouse",
+    boîte(6, 0.3, 6, 0.1, couleur="#9cc777"),
+    cylindre(0.15, 1.5, place=(0, 0.9, 0), couleur="#7a4f35"),
+    sphère(0.9, place=(0, 2.2, 0), couleur="#3f8f5b"),
+    distance=14,
+)
+```
+
+| Forme | Mesures |
+| --- | --- |
+| `boîte(largeur, hauteur, profondeur, arrondi)` | `arrondi` adoucit les arêtes |
+| `sphère(rayon)` | |
+| `cylindre(rayon, hauteur, sommet=…)` | `sommet=0` donne un cône |
+| `anneau(rayon, épaisseur)` | |
+| `tournage(contour)` | un contour de points `(rayon, hauteur)` tourné comme un vase |
+| `groupe(…)` | des formes qui bougent ensemble |
+
+| Réglage d'une forme | Effet |
+| --- | --- |
+| `place=(x, y, z)`, `tourne=(x, y, z)`, `taille` | où elle est, ses angles en degrés, son échelle. `y` monte |
+| `couleur`, `brillance`, `opacité` | sa matière, de 0 à 1 pour les deux dernières |
+| `seconde`, `motif="bandes"` ou `"taches"` | une seconde couleur, mêlée à la première |
+| `éclat`, `halo` | elle éclaire d'elle-même, avec une lueur autour |
+| `tours`, `flotte` | tours par seconde sur elle-même, hauteur de son balancement |
+| `clé` | un nom pour la suivre d'un rendu à l'autre |
+
+La scène reçoit `angle`, `élévation`, `distance` et `cible` pour la caméra, `soleil`, `jour`, `force`, `ciel` et `ambiance` pour la lumière, `tourne` en degrés par seconde et `étoiles`. Son fond est transparent : celui de la page se voit derrière. Donnez-lui sa hauteur dans la feuille de style.
+
+Dans un composant vivant, une scène redessinée ne saute pas : places, couleurs et lumières glissent vers leurs nouvelles valeurs, et le visiteur garde son point de vue. Il la fait tourner en la tirant.
+
+La description est lue à qui ne voit pas la scène, et `secours=` s'affiche sans WebGL 2. Un bouton arrête le mouvement, qui ne démarre pas chez qui a demandé moins d'animations. Tout ce qu'une scène permet de choisir doit aussi avoir son bouton dans la page.
+
+Les modèles tout faits (glTF) et les images posées sur une forme ne se chargent pas encore.
+
 ## Garder une page
 
 `garder = 60`, en haut d'une page, la garde une minute ; `garder = vrai`, jusqu'à l'arrêt du moteur. Passé ce temps, le visiteur suivant reçoit encore l'ancienne pendant que la nouvelle se fait. `demande.oublier("/blog")` la fait refaire tout de suite.

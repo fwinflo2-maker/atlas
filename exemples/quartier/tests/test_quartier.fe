@@ -1,0 +1,16 @@
+depuis atlas importer Site
+depuis attentes importer contient, égal
+depuis composants.maquette importer Visite
+
+
+fonction test_accueil():
+    contenu = Site().demander("GET", "/").contenu
+    contient(contenu, "<atlas-scene")
+    contient(contenu, "La Cour haute")
+
+
+fonction test_nuit():
+    v = Visite()
+    v.régler("nuit")
+    v.régler("minuit passé")
+    égal(v.heure, "nuit")

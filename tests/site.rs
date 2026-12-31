@@ -552,6 +552,7 @@ fn construire_un_site_sans_moteur() {
     assert!(lire("Cotonou/index.html").contains("Cotonou"));
     assert!(lire("style.css").contains("red"));
     assert!(lire("_atlas/client.js").contains("data-vivant"));
+    assert!(lire("_atlas/scene.js").contains("atlas-scene"));
 }
 
 #[test]

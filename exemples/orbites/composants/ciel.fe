@@ -1,0 +1,78 @@
+# Le système entier, ou une planète de près. Passer de l'un à l'autre fait
+# rétrécir l'un pendant que l'autre grandit.
+depuis atlas importer Vivant, anneau, bloc, bouton, groupe, paragraphe, portion, scène, sphère, titre2
+depuis astres importer PLANÈTES, durée, nombre
+
+
+fonction astre(p, rayon, **réglages):
+    pièces = [sphère(rayon, couleur=p["couleurs"][0], seconde=p["couleurs"][1], motif=p["motif"], brillance=0.25, tours=0.06)]
+    si p["nom"] == "Saturne":
+        pièces += [anneau(rayon * t, rayon * 0.035, couleur=c, brillance=0.1) pour t, c dans [(1.45, "#cdb27c"), (1.56, "#e7d3a2"), (1.67, "#b99a62"), (1.8, "#dcc592"), (1.92, "#a88b57")]]
+    si p["nom"] == "Uranus":
+        pièces.ajouter(anneau(rayon * 1.6, rayon * 0.012, couleur="#d9f4f6"))
+    si p["nom"] == "La Terre":
+        pièces.ajouter(groupe(sphère(rayon * 0.27, place=(rayon * 1.9, rayon * 0.3, 0), couleur="#c9c6c0", seconde="#97938c", motif="taches", brillance=0.05), tours=0.08))
+    retourner groupe(*pièces, tourne=(0, 0, 97 si p["nom"] == "Uranus" sinon 22), **réglages)
+
+
+fonction système(vu):
+    formes = [sphère(0.85, couleur="#ffc64a", seconde="#ff8a2a", motif="taches", éclat=1, halo=3.4, tours=0.02, clé="soleil")]
+    pour rang, p dans énumérer(PLANÈTES.valeurs()):
+        orbite = p["orbite"]
+        formes.ajouter(anneau(orbite, 0.008, couleur="#7d8cff", éclat=0.5, opacité=0.45))
+        # Le départ de chacune, puis sa vitesse : la plus proche tourne plus vite.
+        formes.ajouter(groupe(astre(p, p["rayon"], place=(orbite, 0, 0)), tourne=(0, rang * 137, 0), tours=0.11 / orbite))
+    retourner groupe(*formes, taille=1 si vu sinon 0.001, clé="système")
+
+
+fonction dessiner(choisie):
+    formes = [système(choisie == "")]
+    pour clé, p dans PLANÈTES.éléments():
+        si clé == choisie:
+            formes.ajouter(astre(p, 1.6 si clé == "saturne" sinon 2.3, place=(0.1, -0.35, 0), clé=f"près-{clé}"))
+    de_loin = choisie == ""
+    retourner scène(
+        "Le Soleil et ses huit planètes" si de_loin sinon f"{PLANÈTES[choisie]['nom']} vue de près",
+        *formes,
+        angle=20 si de_loin sinon 0,
+        élévation=24 si de_loin sinon 10,
+        distance=25 si de_loin sinon 13,
+        cible=(-1.6, 0.4, 0) si de_loin sinon (0, 0, 0),
+        soleil=(3, 5, 4) si de_loin sinon (-6, 3, 5),
+        force=1.35,
+        ciel="#8ea2ff",
+        ambiance=0.1,
+        étoiles=900,
+        tourne=1.2 si de_loin sinon 0,
+        secours=paragraphe("Le ciel en 3D demande un navigateur avec WebGL."),
+        classe="ciel",
+    )
+
+
+classe Ciel hérite de Vivant:
+    événements = ["approcher"]
+
+    fonction __créer__(soi, choisie=""):
+        soi.choisie = choisie si choisie dans PLANÈTES sinon ""
+
+    fonction approcher(soi, clé):
+        si clé == "" ou clé dans PLANÈTES:
+            soi.choisie = clé
+
+    fonction rendu(soi):
+        noms = [bouton(p["nom"], clic=("approcher", clé), aria_pressed="true" si clé == soi.choisie sinon "false") pour clé, p dans PLANÈTES.éléments()]
+        si soi.choisie == "":
+            fiche = bloc(paragraphe("Choisissez une planète pour vous en approcher."), role="status", classe="fiche")
+        sinon:
+            p = PLANÈTES[soi.choisie]
+            fiche = bloc(
+                titre2(p["nom"]),
+                paragraphe(p["phrase"]),
+                paragraphe(portion(nombre(p["diamètre"])), " km de diamètre"),
+                paragraphe(portion(nombre(p["distance"])), " millions de km du Soleil"),
+                paragraphe(portion(durée(p["année"])), " pour un tour"),
+                bouton("Revenir au Soleil", clic=("approcher", ""), classe="retour"),
+                role="status",
+                classe="fiche",
+            )
+        retourner bloc(dessiner(soi.choisie), bloc(noms, role="group", étiquette="Les planètes", classe="noms"), fiche, classe="voute")

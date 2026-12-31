@@ -21,7 +21,7 @@ jobs:
       - run: cargo fmt --check
       - run: cargo clippy --all-targets -- -D warnings
       - run: cargo test --lib
-      - run: node --check cadre/client.js
+      - run: node --check cadre/client.js && node --check cadre/scene.js
 
   sites:
     strategy:
@@ -79,11 +79,22 @@ jobs:
             port=$((port + 1)); nom=${site%/}
             (cd "$site" && "$F" atlas servir --port $port) &
             curl -s --retry 20 --retry-connrefused --retry-delay 1 -o /dev/null http://localhost:$port/
-            google-chrome --headless=new --no-sandbox --hide-scrollbars --window-size=1440,900 \
-              --force-device-scale-factor=2 --virtual-time-budget=4000 \
-              --screenshot="$PWD/../captures/$nom.png" http://localhost:$port/
+            vues="/"
+            case $nom in
+              quartier) vues="/ /?heure=nuit /?heure=midi" ;;
+              radio) vues="/ /?vue=pieces" ;;
+              orbites) vues="/ /?de=saturne /?de=terre" ;;
+            esac
+            for vue in $vues; do
+              suite=""; [ "$vue" = / ] || suite="-${vue#*=}"
+              google-chrome --headless=new --no-sandbox --hide-scrollbars --window-size=1440,900 \
+                --use-angle=swiftshader --enable-unsafe-swiftshader \
+                --force-device-scale-factor=2 --virtual-time-budget=4000 \
+                --screenshot="$PWD/../captures/$nom$suite.png" "http://localhost:$port$vue"
+            done
           done
-          ls -l ../captures; test "$(ls ../captures | wc -l)" = "$(ls -d */ | wc -l)"
+          cd ../captures
+          ls -l; test "$(ls | wc -l)" -ge "$(ls -d ../exemples/*/ | wc -l)"
       - uses: actions/upload-artifact@v7
         if: runner.os == 'Linux'
         with:

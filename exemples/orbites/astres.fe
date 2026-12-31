@@ -1,0 +1,27 @@
+# Les vraies mesures : diamètre en kilomètres, distance au Soleil en millions
+# de kilomètres, durée d'un tour en jours. Dessin : rayon et orbite resserrés.
+PLANÈTES = {
+    "mercure": {"nom": "Mercure", "diamètre": 4879, "distance": 57.9, "année": 88, "rayon": 0.16, "orbite": 1.5, "couleurs": ("#a89a8c", "#6f655c"), "motif": "taches", "phrase": "La plus rapide : elle fait quatre fois le tour du Soleil pendant que nous en faisons un."},
+    "vénus": {"nom": "Vénus", "diamètre": 12104, "distance": 108.2, "année": 224.7, "rayon": 0.27, "orbite": 2.15, "couleurs": ("#f0c987", "#d9974a"), "motif": "bandes", "phrase": "La plus chaude, sous des nuages qui ne s'ouvrent jamais."},
+    "terre": {"nom": "La Terre", "diamètre": 12756, "distance": 149.6, "année": 365.25, "rayon": 0.29, "orbite": 2.9, "couleurs": ("#1c62c9", "#4ea35a"), "motif": "taches", "phrase": "La seule où l'on sait que quelqu'un lit cette phrase."},
+    "mars": {"nom": "Mars", "diamètre": 6792, "distance": 228, "année": 687, "rayon": 0.2, "orbite": 3.65, "couleurs": ("#d2613a", "#8f3b22"), "motif": "taches", "phrase": "Froide et rouillée, avec le plus haut volcan connu."},
+    "jupiter": {"nom": "Jupiter", "diamètre": 142984, "distance": 778.5, "année": 4331, "rayon": 0.72, "orbite": 5, "couleurs": ("#e8cda8", "#b06a43"), "motif": "bandes", "phrase": "La plus grande : toutes les autres tiendraient dedans."},
+    "saturne": {"nom": "Saturne", "diamètre": 120536, "distance": 1432, "année": 10747, "rayon": 0.6, "orbite": 6.7, "couleurs": ("#f0dca6", "#cfae6b"), "motif": "bandes", "phrase": "Ses anneaux sont faits de glace et de poussière."},
+    "uranus": {"nom": "Uranus", "diamètre": 51118, "distance": 2867, "année": 30589, "rayon": 0.42, "orbite": 8.1, "couleurs": ("#a6e3e6", "#7cc9d2"), "motif": "bandes", "phrase": "Elle roule sur le côté autour du Soleil."},
+    "neptune": {"nom": "Neptune", "diamètre": 49528, "distance": 4515, "année": 59800, "rayon": 0.4, "orbite": 9.3, "couleurs": ("#3a63e0", "#1f3aa6"), "motif": "bandes", "phrase": "La dernière, et la plus venteuse."},
+}
+
+
+# 142984 donne « 142 984 », et 57.9 « 57,9 ».
+fonction nombre(n):
+    parts = texte(n).séparer(".")
+    entier = parts[0]
+    si longueur(entier) > 3:
+        entier = f"{entier[:-3]} {entier[-3:]}"
+    retourner f"{entier},{parts[1]}" si longueur(parts) > 1 sinon entier
+
+
+fonction durée(jours):
+    si jours < 700:
+        retourner f"{nombre(jours)} jours"
+    retourner f"{nombre(arrondir(jours / 365.25, 1))} ans"

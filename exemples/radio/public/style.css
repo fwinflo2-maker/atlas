@@ -1,0 +1,35 @@
+@font-face { font-family: Unbounded; src: url(/police.woff2) format("woff2"); font-weight: 200 900; font-display: block; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 400 1rem/1.5 Unbounded, sans-serif; }
+main { outline: none; }
+.vitrine { --marge: clamp(1.25rem, 3.5vw, 3rem); position: relative; min-height: 100vh; overflow: hidden; background: var(--fond); color: var(--encre); transition: background .6s, color .6s; }
+/* Le nom est derrière la radio : la scène est transparente. */
+h1 { position: absolute; left: 0; right: 0; top: 50%; translate: 0 -58%; margin: 0; text-align: center; font-size: 30.5vw; font-weight: 900; line-height: .7; letter-spacing: -.075em; color: var(--coque); opacity: .3; transition: color .6s; user-select: none; }
+.objet { position: absolute; inset: 0; }
+.teintes { position: absolute; left: var(--marge); top: 2rem; display: grid; gap: .25rem; }
+button { font: inherit; color: inherit; cursor: pointer; }
+.teintes button { display: flex; align-items: center; gap: .8rem; min-height: 2.75rem; padding: 0; border: 0; background: none; font-size: .95rem; }
+.teintes button::before { content: ""; width: 1.5rem; height: 1.5rem; border-radius: 50%; background: var(--teinte); }
+.teintes button[aria-pressed=true] { font-weight: 700; }
+.teintes button[aria-pressed=true]::before { box-shadow: 0 0 0 4px var(--fond), 0 0 0 7px var(--encre); }
+.idee, .pieces { position: absolute; right: var(--marge); top: 2.2rem; width: min(21rem, 42vw); margin: 0; }
+.idee { font-size: 1.05rem; text-wrap: pretty; }
+.pieces { padding: 0; list-style: none; font-size: .95rem; }
+.pieces li { display: flex; justify-content: space-between; gap: 1rem; padding: .7rem 0; border-bottom: 2px solid; font-weight: 600; }
+.bas { position: absolute; left: var(--marge); right: var(--marge); bottom: 2rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; pointer-events: none; }
+.bas > * { pointer-events: auto; }
+.prix { margin: 0; font-size: clamp(1.6rem, 3vw, 2.6rem); font-weight: 800; letter-spacing: -.05em; }
+.geste { min-height: 3.5rem; margin-right: 11rem; padding: .8rem 1.8rem; border: 0; border-radius: 99px; background: var(--encre); color: #fff; font-weight: 600; }
+:focus-visible { outline: 3px solid var(--encre); outline-offset: 4px; }
+@media (max-width: 52rem) {
+  .teintes { grid-auto-flow: column; }
+  .teintes span { position: absolute; clip-path: inset(50%); }
+  .teintes button { min-width: 2.75rem; }
+  .idee, .pieces { top: 6rem; left: var(--marge); width: auto; }
+  .objet { top: 12rem; bottom: 6rem; }
+  .vitrine:has(.pieces) .objet { top: 22rem; }
+  .vitrine:has(.pieces) { min-height: 56rem; }
+  .bas { bottom: 1.25rem; }
+  .geste { margin: 0; padding-inline: 1.2rem; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

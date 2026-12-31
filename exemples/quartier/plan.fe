@@ -1,0 +1,23 @@
+# Le quartier, inventé : ses immeubles, et la lumière selon l'heure.
+IMMEUBLES = {
+    "aube": {"nom": "Maison Aube", "étages": 3, "logements": 6, "prix": 38500000, "place": (-3.6, -2.4), "large": 2.6, "profond": 2.2, "mur": "#f2e3cf"},
+    "cour": {"nom": "La Cour haute", "étages": 7, "logements": 21, "prix": 52000000, "place": (0.4, -3.2), "large": 2.3, "profond": 2.3, "mur": "#e8825a"},
+    "ponton": {"nom": "Le Ponton", "étages": 2, "logements": 4, "prix": 61000000, "place": (3.7, 1.7), "large": 2.1, "profond": 3.4, "mur": "#fbf6ec"},
+    "halle": {"nom": "La Halle", "étages": 4, "logements": 12, "prix": 44500000, "place": (-3.4, 2.4), "large": 3, "profond": 2.4, "mur": "#8fb39a"},
+}
+
+HEURES = {
+    "matin": {"nom": "7 h", "soleil": (-8, 3.2, 5), "jour": "#ffd9a8", "force": 1.05, "ciel": "#dcebff", "ambiance": 0.5, "haut": "#a9d3f0", "bas": "#fbe3c6", "encre": "#16302b", "nuit": faux},
+    "midi": {"nom": "13 h", "soleil": (3, 9, 4), "jour": "#ffffff", "force": 1.1, "ciel": "#e6f3ff", "ambiance": 0.55, "haut": "#6fbde8", "bas": "#d9f0f5", "encre": "#16302b", "nuit": faux},
+    "soir": {"nom": "18 h", "soleil": (9, 2.4, 2), "jour": "#ff9a5c", "force": 1.25, "ciel": "#ffdccb", "ambiance": 0.5, "haut": "#f3a27e", "bas": "#fde0b8", "encre": "#3a1424", "nuit": faux},
+    "nuit": {"nom": "21 h", "soleil": (-5, 7, -3), "jour": "#8fb0ff", "force": 0.22, "ciel": "#5a78c8", "ambiance": 0.2, "haut": "#0a1430", "bas": "#27386e", "encre": "#fdf3dc", "nuit": vrai},
+}
+
+
+fonction en_francs(prix):
+    écrit = texte(prix)
+    parts = []
+    tant que longueur(écrit) > 3:
+        parts = [écrit[-3:]] + parts
+        écrit = écrit[:-3]
+    retourner " ".joindre([écrit] + parts) + " F"

@@ -1,0 +1,5 @@
+depuis atlas importer entête, paragraphe, principal
+
+
+fonction cadre(demande, contenu):
+    retourner [entête(paragraphe("Les Filaos", classe="marque")), principal(contenu)]

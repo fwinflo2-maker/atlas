@@ -1,0 +1,14 @@
+depuis atlas importer Site
+depuis attentes importer contient, égal
+depuis composants.radio importer Vitrine
+
+
+fonction test_accueil():
+    contient(Site().demander("GET", "/").contenu, "58 000 F")
+    contient(Site().demander("GET", "/?vue=pieces").contenu, "La batterie")
+
+
+fonction test_couleur_inventée():
+    v = Vitrine()
+    v.peindre("fluo")
+    égal(v.couleur, "corail")

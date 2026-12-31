@@ -1,0 +1,14 @@
+# La radio, inventée : ses couleurs, ses pièces et leur prix en francs.
+COULEURS = {
+    "corail": {"nom": "Corail", "coque": "#f2542d", "fond": "#ffc2a6", "encre": "#4a0f05"},
+    "menthe": {"nom": "Menthe", "coque": "#1fa37f", "fond": "#b6ecd6", "encre": "#063a2c"},
+    "soleil": {"nom": "Soleil", "coque": "#f7b500", "fond": "#ffe9a3", "encre": "#4a3000"},
+    "encre": {"nom": "Encre", "coque": "#2b3a8f", "fond": "#c3ccff", "encre": "#0f1748"},
+}
+PIÈCES = [("La façade", 6500), ("Le haut-parleur", 9000), ("La carte", 14000), ("La batterie", 8000), ("Le dos", 6500)]
+PRIX = 58000
+
+
+fonction en_francs(prix):
+    écrit = texte(prix)
+    retourner f"{écrit[:-3]} {écrit[-3:]} F"
