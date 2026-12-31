@@ -9,8 +9,8 @@ permissions:
   contents: read
 
 env:
-  # Branche de Feron qui contient le raccord.
-  FERON_REF: essai-manques
+  # Branche de Feron avec laquelle Atlas s'essaie.
+  FERON_REF: main
 
 jobs:
   regles:
