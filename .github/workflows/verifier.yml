@@ -48,6 +48,12 @@ jobs:
           rm -rf feron/feron/atlas
           cp -r atlas feron/feron/atlas
           cd feron/feron && cargo build --bin feron
+      # Pour essayer un exemple sur sa machine sans rien compiler.
+      - uses: actions/upload-artifact@v7
+        if: runner.os == 'Windows'
+        with:
+          name: feron-windows
+          path: feron/feron/target/debug/feron.exe
       - name: Un vrai site
         working-directory: atlas
         run: |
