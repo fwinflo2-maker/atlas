@@ -1,0 +1,20 @@
+# La liste se resserre à chaque lettre, sans JavaScript à écrire.
+depuis atlas importer Vivant, bloc, champ, lien, paragraphe, puces
+depuis catalogue importer PRODUITS, chercher, prix
+
+
+classe Recherche hérite de Vivant:
+    événements = ["écrire"]
+
+    fonction __créer__(soi):
+        soi.mot = ""
+
+    fonction écrire(soi, mot):
+        soi.mot = mot
+
+    fonction rendu(soi):
+        trouvés = chercher(soi.mot)
+        résultat = paragraphe("Rien à ce nom aujourd'hui.")
+        si trouvés:
+            résultat = puces([[lien(PRODUITS[c]["nom"], f"/produits/{c}"), " ", prix(PRODUITS[c]["prix"])] pour c dans trouvés])
+        retourner bloc(champ("mot", "Chercher un produit", valeur=soi.mot, saisie="écrire"), résultat)

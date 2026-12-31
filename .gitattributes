@@ -1,0 +1,3 @@
+* text=auto eol=lf
+*.fe linguist-language=Python
+*.png binary

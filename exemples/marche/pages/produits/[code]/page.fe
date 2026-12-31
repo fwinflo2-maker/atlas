@@ -1,0 +1,16 @@
+# Gardée jusqu'à la fin du moteur, et écrite d'avance par « feron atlas construire ».
+depuis atlas importer Page, introuvable, paragraphe, titre1
+depuis catalogue importer PRODUITS, prix
+
+garder = vrai
+
+
+fonction chemins():
+    retourner [{"code": code} pour code dans PRODUITS]
+
+
+fonction page(demande, code):
+    si non (code dans PRODUITS):
+        introuvable()
+    produit = PRODUITS[code]
+    retourner Page([titre1(produit["nom"]), paragraphe(prix(produit["prix"]), ", de ", produit["origine"])], titre=produit["nom"])

@@ -1,0 +1,6 @@
+depuis atlas importer Page, titre1
+depuis composants.recherche importer Recherche
+
+
+fonction page(demande):
+    retourner Page([titre1("Au marché ce matin"), Recherche()], titre="Accueil")

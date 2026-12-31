@@ -1,0 +1,5 @@
+depuis catalogue importer PRODUITS, chercher
+
+
+fonction GET(demande):
+    retourner {code: PRODUITS[code] pour code dans chercher(demande.paramètres.obtenir("mot", ""))}

@@ -1,0 +1,27 @@
+depuis atlas importer Site
+depuis attentes importer contient, égal
+
+
+fonction test_accueil():
+    contient(Site().demander("GET", "/").contenu, "Mangue")
+
+
+fonction test_produit():
+    contient(Site().demander("GET", "/produits/ananas").contenu, "Allada")
+    égal(Site().demander("GET", "/produits/lune").code, 404)
+
+
+fonction test_api():
+    égal(Site().demander("GET", "/api/produits?mot=gar").json()["gari"]["prix"], 700)
+
+
+fonction test_panier():
+    site = Site()
+    ajout = site.demander("POST", "/panier", champs={"_action": "ajouter", "code": "gari"})
+    égal(ajout.code, 303)
+    cookie = ajout.entêtes["set-cookie"].séparer(";")[0]
+    contient(site.demander("GET", "/panier", entêtes={"cookie": cookie}).contenu, "Total : 700 F")
+
+
+fonction test_produit_inconnu():
+    égal(Site().demander("POST", "/panier", champs={"_action": "ajouter", "code": "lune"}).code, 422)

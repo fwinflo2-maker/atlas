@@ -1,0 +1,16 @@
+# Les produits du marché. Dans un vrai site, ils viendraient d'une base.
+PRODUITS = {
+    "mangue": {"nom": "Mangue", "prix": 300, "origine": "Parakou"},
+    "ananas": {"nom": "Ananas", "prix": 500, "origine": "Allada"},
+    "karité": {"nom": "Beurre de karité", "prix": 1500, "origine": "Natitingou"},
+    "gari": {"nom": "Gari", "prix": 700, "origine": "Savalou"},
+}
+
+
+fonction chercher(mot):
+    mot = mot.nettoyer().minuscules()
+    retourner [code pour code, p dans PRODUITS.éléments() si mot dans p["nom"].minuscules()]
+
+
+fonction prix(montant):
+    retourner f"{montant} F"

@@ -1,0 +1,5 @@
+depuis atlas importer entête, lien, navigation, principal
+
+
+fonction cadre(demande, contenu):
+    retourner [entête(navigation(lien("Le marché", "/"), lien("Panier", "/panier"))), principal(contenu)]

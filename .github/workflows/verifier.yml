@@ -1,0 +1,64 @@
+name: Vérifier
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  # Branche de Feron qui contient le raccord.
+  FERON_REF: essai-manques
+
+jobs:
+  regles:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: rustup toolchain install stable --profile minimal --component rustfmt,clippy && rustup default stable
+      - run: cargo fmt --check
+      - run: cargo clippy --all-targets -- -D warnings
+      - run: cargo test --lib
+      - run: node --check cadre/client.js
+
+  sites:
+    strategy:
+      fail-fast: false
+      matrix:
+        systeme: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.systeme }}
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: atlas
+      - uses: actions/checkout@v7
+        with:
+          repository: fwinflo2-maker/feron
+          ref: ${{ env.FERON_REF }}
+          path: feron
+      - run: rustup toolchain install stable --profile minimal && rustup default stable
+      # La version de ce dépôt, à la place de la copie que Feron embarque.
+      - name: Construire Feron avec cet Atlas
+        run: |
+          rm -rf feron/feron/atlas
+          cp -r atlas feron/feron/atlas
+          cd feron/feron && cargo build --bin feron
+      - name: Un vrai site
+        working-directory: atlas
+        run: |
+          export FERON="$GITHUB_WORKSPACE/feron/feron/target/debug/feron"
+          cargo test --test site --no-fail-fast
+      - name: L'exemple
+        working-directory: atlas/exemples/marche
+        run: |
+          F="$GITHUB_WORKSPACE/feron/feron/target/debug/feron"
+          "$F" tester
+          "$F" formater --vérifier
+          "$F" formater --vérifier ../../cadre/atlas.fe
+          "$F" atlas routes
+          "$F" atlas construire && ls -R sortie

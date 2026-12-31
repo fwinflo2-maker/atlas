@@ -1,0 +1,32 @@
+# Le panier vit dans la session du visiteur : un cookie signé.
+depuis atlas importer Page, action, bouton, choisir_parmi, formulaire, paragraphe, tableau, titre1
+depuis catalogue importer PRODUITS, prix
+
+
+@action
+fonction ajouter(demande):
+    code = demande.champs.obtenir("code", "")
+    si non (code dans PRODUITS):
+        retourner Page(paragraphe("Ce produit n'est pas au marché."), code=422)
+    panier = demande.session.obtenir("panier", {})
+    panier[code] = panier.obtenir(code, 0) + 1
+    demande.session["panier"] = panier
+
+
+@action
+fonction vider(demande):
+    demande.session["panier"] = {}
+
+
+fonction page(demande):
+    panier = demande.session.obtenir("panier", {})
+    lignes = [[PRODUITS[c]["nom"], n, prix(n * PRODUITS[c]["prix"])] pour c, n dans panier.éléments()]
+    total = somme([n * PRODUITS[c]["prix"] pour c, n dans panier.éléments()])
+    contenu = [titre1("Votre panier")]
+    si lignes:
+        contenu += [tableau(["Produit", "Quantité", "Prix"], lignes), paragraphe("Total : ", prix(total)), formulaire(vider, bouton("Vider le panier"))]
+    sinon:
+        contenu.ajouter(paragraphe("Il est vide."))
+    noms = {c: p["nom"] pour c, p dans PRODUITS.éléments()}
+    contenu.ajouter(formulaire(ajouter, choisir_parmi("code", "Produit", noms), bouton("Ajouter")))
+    retourner Page(contenu, titre="Panier")
