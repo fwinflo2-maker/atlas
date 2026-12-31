@@ -1,0 +1,34 @@
+@font-face { font-family: Familjen; src: url(/police.woff2) format("woff2"); font-weight: 400 700; font-display: block; }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; display: grid; grid-template-rows: auto 1fr; color: #1d1b20; background: #fff; font: 500 1.0625rem/1.5 Familjen, sans-serif; }
+body > header { position: absolute; z-index: 1; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: center; padding: 1.5rem clamp(1.25rem, 4vw, 3.5rem); }
+.marque { font-size: 1.75rem; font-weight: 700; letter-spacing: -.04em; text-decoration: none; }
+nav { display: flex; gap: 1.75rem; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .3em; }
+main { display: grid; outline: none; }
+main > *, .composer { display: grid; min-height: 100vh; }
+.composer { grid-template-columns: minmax(0, 1.25fr) minmax(22rem, 1fr); }
+.scene { position: relative; display: grid; place-items: end center; background: var(--fond); padding: 6rem 2rem 3rem; transition: background .5s; }
+.scene svg { width: min(100%, 78vh); max-height: 78vh; }
+.scene path, .scene circle { transition: fill .4s; }
+.interrupteur { position: absolute; left: clamp(1.25rem, 4vw, 3.5rem); bottom: 2rem; }
+.reglages { align-self: center; display: grid; gap: 2rem; padding: 6rem clamp(1.25rem, 4vw, 3.5rem) 3rem; }
+h1 { margin: 0; font-size: clamp(2.5rem, 4.4vw, 4rem); line-height: .98; letter-spacing: -.045em; font-weight: 700; text-wrap: balance; }
+fieldset { margin: 0; padding: 0; border: 0; }
+legend { margin-bottom: .65rem; padding: 0; color: #66626d; }
+.options { display: flex; flex-wrap: wrap; gap: .5rem; }
+button { display: inline-flex; align-items: center; gap: .6rem; min-height: 2.75rem; padding: .5rem 1.1rem; border: 1.5px solid #1d1b20; border-radius: 99px; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+button:hover { background: #1d1b2012; }
+button[aria-pressed=true] { background: #1d1b20; color: #fff; }
+.pastille { width: 1.1rem; height: 1.1rem; border-radius: 50%; box-shadow: 0 0 0 1.5px #fff; }
+.achat { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding-top: 1.75rem; border-top: 1.5px solid #1d1b20; }
+.prix { margin: 0; font-size: 2rem; font-weight: 700; letter-spacing: -.03em; }
+.achat button, .action { min-height: 3.25rem; padding: .75rem 1.6rem; border: 0; border-radius: 99px; background: #e5432d; color: #fff; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; }
+.achat button { background: #c93520; }
+.action { background: #1d1b20; }
+.panier { grid-template-columns: 1fr 1fr; align-items: center; gap: 3rem; padding: 6rem clamp(1.25rem, 8vw, 8rem); }
+.panier > * { min-width: 0; }
+.vignette svg { width: 100%; max-height: 70vh; }
+:focus-visible { outline: 3px solid #1d6fe0; outline-offset: 3px; }
+@media (max-width: 52rem) { .composer, .panier { grid-template-columns: 1fr; } .scene svg { max-height: 48vh; } .reglages { padding-top: 2rem; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

@@ -1,0 +1,12 @@
+depuis atlas importer Site
+depuis attentes importer contient, égal
+
+
+fonction test_accueil():
+    contient(Site().demander("GET", "/").contenu, "7 000 F")
+
+
+fonction test_api():
+    départs = Site().demander("GET", "/api/departs").json()
+    égal(longueur(départs), 5)
+    égal(départs[0]["libres"], 16)

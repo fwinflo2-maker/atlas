@@ -1,0 +1,25 @@
+# Les départs du jour et les places déjà prises.
+DÉPARTS = [
+    {"heure": "07:15", "vers": "Ganvié", "durée": 35, "bateau": "Sirène", "prix": 1500, "prises": ["A1", "A2", "B3", "C1", "C2", "D4", "E1", "E2"]},
+    {"heure": "09:40", "vers": "Porto-Novo", "durée": 95, "bateau": "Pélican", "prix": 3500, "prises": ["A3", "A4", "B1", "B2", "D1", "D2", "F3"]},
+    {"heure": "12:30", "vers": "So-Ava", "durée": 50, "bateau": "Sirène", "prix": 2000, "prises": ["B1", "C3", "C4"]},
+    {"heure": "16:05", "vers": "Ganvié", "durée": 35, "bateau": "Héron", "prix": 1500, "prises": ["A1", "A2", "A3", "A4", "B1", "B2", "C2", "D1", "D3", "E4", "F1", "F2"]},
+    {"heure": "18:20", "vers": "Porto-Novo", "durée": 95, "bateau": "Pélican", "prix": 3500, "prises": ["C1", "C2", "D3", "D4"]},
+]
+RANGÉES = ["A", "B", "C", "D", "E", "F"]
+PLACES = 24
+
+
+fonction libres(départ):
+    retourner PLACES - longueur(départ["prises"])
+
+
+fonction en_francs(montant):
+    écrit = texte(montant)
+    retourner f"{écrit[:-3]} {écrit[-3:]} F" si montant >= 1000 sinon f"{écrit} F"
+
+
+fonction en_heures(minutes):
+    si minutes < 60:
+        retourner f"{minutes} min"
+    retourner f"{minutes // 60} h {minutes % 60}"

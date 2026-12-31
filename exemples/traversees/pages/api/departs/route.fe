@@ -1,0 +1,5 @@
+depuis horaires importer DÉPARTS, libres
+
+
+fonction GET(demande):
+    retourner [{"heure": d["heure"], "vers": d["vers"], "libres": libres(d)} pour d dans DÉPARTS]

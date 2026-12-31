@@ -1,0 +1,32 @@
+# Les pièces d'une lampe. Les prix se relisent ici à la commande, jamais dans ce
+# que le navigateur renvoie.
+ABATS = {
+    "dôme": {"nom": "Dôme", "prix": 48000, "forme": "M150 250 C150 120 450 120 450 250 Z"},
+    "cône": {"nom": "Cône", "prix": 42000, "forme": "M255 118 L345 118 L460 256 L140 256 Z"},
+    "globe": {"nom": "Globe", "prix": 56000, "forme": "M300 92 A88 88 0 1 1 299 92 Z"},
+}
+COULEURS = {
+    "tomate": {"nom": "Tomate", "teinte": "#e5432d", "fond": "#ffd9cc"},
+    "olive": {"nom": "Olive", "teinte": "#6f7a2b", "fond": "#e6e8b8"},
+    "ciel": {"nom": "Ciel", "teinte": "#4a8fd6", "fond": "#cfe4fa"},
+    "aubergine": {"nom": "Aubergine", "teinte": "#5a2a5e", "fond": "#ead2ec"},
+}
+PIEDS = {
+    "tige": {"nom": "Tige", "prix": 21000},
+    "arc": {"nom": "Arc", "prix": 34000},
+    "bloc": {"nom": "Bloc", "prix": 27000},
+}
+
+
+fonction total(abat, pied):
+    retourner ABATS[abat]["prix"] + PIEDS[pied]["prix"]
+
+
+fonction en_francs(montant):
+    écrit = texte(montant)
+    retourner f"{écrit[:-3]} {écrit[-3:]} F"
+
+
+# Vrai si ces pièces existent : un formulaire peut contenir n'importe quoi.
+fonction existe(abat, couleur, pied):
+    retourner abat dans ABATS et couleur dans COULEURS et pied dans PIEDS

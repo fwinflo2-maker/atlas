@@ -1,0 +1,11 @@
+depuis atlas importer Site
+depuis attentes importer contient, égal
+depuis releves importer part
+
+
+fonction test_accueil():
+    contient(Site().demander("GET", "/").contenu, "Le toit produit")
+
+
+fonction test_part():
+    égal(part({"produit": [1, 5], "consommé": [3, 1]}), 150)

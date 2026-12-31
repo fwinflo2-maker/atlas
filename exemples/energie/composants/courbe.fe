@@ -1,0 +1,76 @@
+# Le graphique et son tableau. Choisir une période, ou montrer un moment.
+depuis atlas importer Vivant, balise, bloc, bouton, fort, paragraphe, portion, tableau
+depuis releves importer PÉRIODES, nombre, part
+
+LARGE = 1000
+HAUT = 380
+
+
+fonction place(valeurs, plafond):
+    pas = LARGE / longueur(valeurs)
+    retourner [(arrondir((i + 0.5) * pas, 1), arrondir(HAUT - v / plafond * (HAUT - 20), 1)) pour i, v dans énumérer(valeurs)]
+
+
+# Une courbe douce qui passe par chaque point.
+fonction courbe(points):
+    points = [(0, points[0][1])] + points + [(LARGE, points[-1][1])]
+    écrit = f"M0 {points[0][1]}"
+    pour i dans intervalle(1, longueur(points)):
+        a, b = points[i - 1], points[i]
+        avant, après = points[maximum(i - 2, 0)], points[minimum(i + 1, longueur(points) - 1)]
+        départ = f"{arrondir(a[0] + (b[0] - avant[0]) / 6, 1)} {minimum(HAUT, arrondir(a[1] + (b[1] - avant[1]) / 6, 1))}"
+        arrivée = f"{arrondir(b[0] - (après[0] - a[0]) / 6, 1)} {minimum(HAUT, arrondir(b[1] - (après[1] - a[1]) / 6, 1))}"
+        écrit += f" C{départ} {arrivée} {b[0]} {b[1]}"
+    retourner écrit
+
+
+classe Suivi hérite de Vivant:
+    événements = ["choisir", "montrer"]
+
+    fonction __créer__(soi):
+        soi.période = "jour"
+        soi.moment = 6
+
+    fonction choisir(soi, clé):
+        si clé dans PÉRIODES:
+            soi.période = clé
+            soi.moment = longueur(PÉRIODES[clé]["repères"]) // 2
+
+    fonction montrer(soi, rang):
+        si type(rang) == "entier" et 0 <= rang < longueur(PÉRIODES[soi.période]["repères"]):
+            soi.moment = rang
+
+    fonction graphique(soi, p):
+        plafond = maximum(p["produit"] + p["consommé"])
+        produit = place(p["produit"], plafond)
+        consommé = place(p["consommé"], plafond)
+        x = produit[soi.moment][0]
+        tracés = [
+            balise("path", d=f"{courbe(produit)} V{HAUT} H0 Z", fill="#ffc400"),
+            balise("path", d=courbe(consommé), fill="none", stroke="#3d1550", stroke_width=5, vector_effect="non-scaling-stroke"),
+            balise("line", x1=x, x2=x, y1=0, y2=HAUT, stroke="#3d1550", stroke_width=1.5, stroke_dasharray="3 5", vector_effect="non-scaling-stroke"),
+        ]
+        retourner balise("svg", tracés, viewBox=f"0 0 {LARGE} {HAUT}", preserveAspectRatio="none", aria_hidden="true")
+
+    fonction rendu(soi):
+        p = PÉRIODES[soi.période]
+        produit, consommé = somme(p["produit"]), somme(p["consommé"])
+        onglets = [bouton(v["nom"], clic=("choisir", c), aria_pressed="true" si c == soi.période sinon "false") pour c, v dans PÉRIODES.éléments()]
+        repères = [bouton(r, clic=("montrer", i), aria_pressed="true" si i == soi.moment sinon "false") pour i, r dans énumérer(p["repères"])]
+        phrase = balise("h1", "Le toit produit ", portion(f"{part(p)} %", classe="part"), " de ce que l'école consomme.")
+        lecture = bloc(
+            paragraphe(fort(p["repères"][soi.moment])),
+            paragraphe(portion(classe="cle produit"), f"Produit : {nombre(p['produit'][soi.moment])} kWh"),
+            paragraphe(portion(classe="cle consomme"), f"Consommé : {nombre(p['consommé'][soi.moment])} kWh"),
+            classe="lecture",
+            role="status",
+        )
+        bilan = tableau(
+            ["", "kWh"],
+            [["Produit par le toit", nombre(produit)], ["Consommé par l'école", nombre(consommé)], ["En plus", nombre(produit - consommé)]],
+        )
+        retourner bloc(
+            bloc(phrase, bloc(onglets, classe="onglets"), classe="tete"),
+            bloc(bloc(soi.graphique(p), bloc(repères, classe="reperes"), classe="graphique"), balise("aside", lecture, bilan), classe="corps"),
+            classe="suivi",
+        )

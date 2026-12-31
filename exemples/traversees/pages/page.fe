@@ -1,0 +1,6 @@
+depuis atlas importer Page, titre1
+depuis composants.embarquer importer Embarquer
+
+
+fonction page(demande):
+    retourner Page([titre1("L'eau est le plus court chemin."), Embarquer()], titre="Départs")

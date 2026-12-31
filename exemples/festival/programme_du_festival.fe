@@ -1,0 +1,30 @@
+# Les concerts. `début` et `durée` se comptent en minutes à partir de 18 h.
+NUITS = ["Vendredi", "Samedi", "Dimanche"]
+SCÈNES = ["Le Hangar", "La Cour", "Le Toit"]
+CONCERTS = [
+    {"nuit": 0, "scène": 0, "nom": "Zémidjan Orchestra", "début": 60, "durée": 90},
+    {"nuit": 0, "scène": 1, "nom": "Ama & les Néons", "début": 0, "durée": 75},
+    {"nuit": 0, "scène": 1, "nom": "Tôle ondulée", "début": 135, "durée": 105},
+    {"nuit": 0, "scène": 2, "nom": "Basse Lagune", "début": 105, "durée": 75},
+    {"nuit": 0, "scène": 0, "nom": "Dix mille watts", "début": 210, "durée": 90},
+    {"nuit": 0, "scène": 2, "nom": "Fanfare du 3e", "début": 240, "durée": 60},
+    {"nuit": 1, "scène": 0, "nom": "Soleil Fendu", "début": 0, "durée": 90},
+    {"nuit": 1, "scène": 1, "nom": "Koffi Tambour", "début": 75, "durée": 120},
+    {"nuit": 1, "scène": 2, "nom": "Radio Mirage", "début": 30, "durée": 90},
+    {"nuit": 1, "scène": 0, "nom": "Les Sirènes de Fidjrossè", "début": 150, "durée": 150},
+    {"nuit": 1, "scène": 2, "nom": "Nuit blanche", "début": 210, "durée": 90},
+    {"nuit": 2, "scène": 0, "nom": "Chœur des marchés", "début": 30, "durée": 120},
+    {"nuit": 2, "scène": 1, "nom": "Dernier Taxi", "début": 105, "durée": 90},
+    {"nuit": 2, "scène": 2, "nom": "Yaya Tonnerre", "début": 0, "durée": 75},
+    {"nuit": 2, "scène": 0, "nom": "Tout le monde", "début": 210, "durée": 90},
+]
+
+
+fonction à(minutes):
+    heure = (18 + minutes // 60) % 24
+    reste = minutes % 60
+    retourner f"{heure} h" si reste == 0 sinon f"{heure} h {reste}"
+
+
+fonction se_croisent(a, b):
+    retourner a["nuit"] == b["nuit"] et a["début"] < b["début"] + b["durée"] et b["début"] < a["début"] + a["durée"]

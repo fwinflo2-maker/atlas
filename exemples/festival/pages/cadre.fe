@@ -1,0 +1,5 @@
+depuis atlas importer principal
+
+
+fonction cadre(demande, contenu):
+    retourner principal(contenu)

@@ -1,0 +1,106 @@
+# La lampe se redessine à chaque choix, sans JavaScript à écrire.
+depuis atlas importer Vivant, action, balise, bloc, bouton, formulaire, portion, rediriger, titre1
+depuis atelier importer ABATS, COULEURS, PIEDS, en_francs, existe, total
+
+NOIR = "#1d1b20"
+
+
+fonction tracé(forme, **attributs):
+    retourner balise("path", d=forme, **attributs)
+
+
+fonction dessin_pied(pied):
+    si pied == "arc":
+        retourner [
+            tracé("M300 170 V96 C300 20 520 20 520 180 V588", fill="none", stroke=NOIR, stroke_width=11),
+            balise("ellipse", cx=520, cy=592, rx=64, ry=12, fill=NOIR),
+        ]
+    si pied == "bloc":
+        retourner [
+            tracé("M300 240 V470", stroke=NOIR, stroke_width=11),
+            tracé("M232 470 H368 V600 H232 Z", fill=NOIR),
+        ]
+    retourner [
+        tracé("M300 240 V588", stroke=NOIR, stroke_width=11),
+        balise("ellipse", cx=300, cy=592, rx=92, ry=13, fill=NOIR),
+    ]
+
+
+fonction dessin(abat, couleur, pied, allumée):
+    teinte = COULEURS[couleur]["teinte"]
+    lumière = rien
+    si allumée:
+        lumière = balise("circle", cx=300, cy=182, r=190, fill="#fff6c9", opacity="0.75") si abat == "globe" sinon tracé("M150 249 H450 L585 600 H15 Z", fill="url(#faisceau)")
+    dégradé = balise(
+        "linearGradient",
+        balise("stop", offset="0", stop_color="#fff3b0", stop_opacity="1"),
+        balise("stop", offset="1", stop_color="#fff3b0", stop_opacity="0"),
+        id="faisceau",
+        x1=0,
+        y1=0,
+        x2=0,
+        y2=1,
+    )
+    ampoule = rien si abat == "globe" sinon balise("ellipse", cx=300, cy=252, rx=54, ry=24, fill="#fff3b0" si allumée sinon "#c9c5bd")
+    peint = "#fff1a8" si allumée et abat == "globe" sinon teinte
+    cerclage = tracé("M262 268 H338 V286 H262 Z", fill=teinte) si abat == "globe" sinon rien
+    description = f"Lampe {ABATS[abat]['nom']}, couleur {COULEURS[couleur]['nom']}, pied {PIEDS[pied]['nom']}"
+    retourner balise("svg", balise("defs", dégradé), lumière, ampoule, dessin_pied(pied), tracé(ABATS[abat]["forme"], fill=peint), cerclage, viewBox="0 0 600 620", role="img", étiquette=description)
+
+
+# Les choix d'une pièce, en boutons.
+fonction choix(titre, geste, pièces, retenue):
+    boutons = []
+    pour clé, p dans pièces.éléments():
+        pastille = portion(style=f"background:{p['teinte']}", classe="pastille") si "teinte" dans p sinon rien
+        boutons.ajouter(bouton(pastille, p["nom"], clic=(geste, clé), aria_pressed="true" si clé == retenue sinon "false"))
+    retourner balise("fieldset", balise("legend", titre), bloc(boutons, classe="options"))
+
+
+@action
+fonction commander(demande):
+    lampe = [demande.champs.obtenir(c, "") pour c dans ["abat", "couleur", "pied"]]
+    si non existe(*lampe):
+        retourner rediriger("/")
+    demande.session["lampe"] = lampe
+    rediriger("/panier")
+
+
+classe Composer hérite de Vivant:
+    événements = ["abattre", "peindre", "poser", "allumer"]
+
+    fonction __créer__(soi):
+        soi.abat = "dôme"
+        soi.couleur = "tomate"
+        soi.pied = "tige"
+        soi.allumée = vrai
+
+    fonction abattre(soi, clé):
+        si clé dans ABATS:
+            soi.abat = clé
+
+    fonction peindre(soi, clé):
+        si clé dans COULEURS:
+            soi.couleur = clé
+
+    fonction poser(soi, clé):
+        si clé dans PIEDS:
+            soi.pied = clé
+
+    fonction allumer(soi):
+        soi.allumée = non soi.allumée
+
+    fonction rendu(soi):
+        cachés = [balise("input", genre="hidden", nom=n, valeur=v) pour n, v dans [("abat", soi.abat), ("couleur", soi.couleur), ("pied", soi.pied)]]
+        achat = formulaire(commander, cachés, portion(en_francs(total(soi.abat, soi.pied)), classe="prix"), bouton("Commander cette lampe"), classe="achat")
+        réglages = bloc(
+            titre1("Composez votre lampe"),
+            choix("Abat-jour", "abattre", ABATS, soi.abat),
+            choix("Couleur", "peindre", COULEURS, soi.couleur),
+            choix("Pied", "poser", PIEDS, soi.pied),
+            achat,
+            classe="reglages",
+        )
+        scène = bloc(dessin(soi.abat, soi.couleur, soi.pied, soi.allumée), bouton("Éteindre" si soi.allumée sinon "Allumer", clic="allumer", classe="interrupteur"), classe="scene")
+        fond = COULEURS[soi.couleur]["fond"] si soi.allumée sinon "#d8d6dc"
+        retourner bloc(scène, réglages, classe="composer", style=f"--fond:{fond}")

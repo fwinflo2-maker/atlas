@@ -1,0 +1,19 @@
+depuis atlas importer Site
+depuis attentes importer contient, égal
+
+
+fonction test_accueil():
+    contient(Site().demander("GET", "/").contenu, "Composez votre lampe")
+
+
+fonction test_commande():
+    site = Site()
+    envoi = site.demander("POST", "/", champs={"_action": "commander", "abat": "cône", "couleur": "olive", "pied": "bloc"})
+    égal(envoi.code, 303)
+    cookie = envoi.entêtes["set-cookie"].séparer(";")[0]
+    contient(site.demander("GET", "/panier", entêtes={"cookie": cookie}).contenu, "69 000 F")
+
+
+fonction test_pièce_inventée():
+    envoi = Site().demander("POST", "/", champs={"_action": "commander", "abat": "lune"})
+    égal(envoi.entêtes["location"], "/")

@@ -1,0 +1,5 @@
+depuis atlas importer entête, lien, navigation, principal
+
+
+fonction cadre(demande, contenu):
+    retourner [entête(lien("La Lagunaire", "/", classe="marque"), navigation(lien("Départs", "/"), lien("Horaires en JSON", "/api/departs"))), principal(contenu)]

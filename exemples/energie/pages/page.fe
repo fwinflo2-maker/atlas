@@ -1,0 +1,6 @@
+depuis atlas importer Page
+depuis composants.courbe importer Suivi
+
+
+fonction page(demande):
+    retourner Page(Suivi(), titre="Suivi")

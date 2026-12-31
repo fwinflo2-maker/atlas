@@ -1,0 +1,52 @@
+# Choisir un départ, puis ses places sur le plan du bateau.
+depuis atlas importer Vivant, bloc, bouton, paragraphe, portion, titre2
+depuis horaires importer DÉPARTS, RANGÉES, en_francs, en_heures, libres
+
+
+classe Embarquer hérite de Vivant:
+    événements = ["partir", "asseoir"]
+
+    fonction __créer__(soi):
+        soi.départ = 1
+        soi.choisies = ["C3", "C4"]
+
+    fonction partir(soi, rang):
+        si type(rang) == "entier" et 0 <= rang < longueur(DÉPARTS):
+            soi.départ = rang
+            soi.choisies = []
+
+    fonction asseoir(soi, place):
+        si place dans soi.choisies:
+            soi.choisies = [p pour p dans soi.choisies si p != place]
+        sinon si place pas dans DÉPARTS[soi.départ]["prises"] et longueur(soi.choisies) < 6:
+            soi.choisies = trier(soi.choisies + [place])
+
+    fonction ligne(soi, rang, d):
+        retourner bouton(
+            portion(d["heure"], classe="heure"),
+            portion(d["vers"], classe="vers"),
+            portion(en_heures(d["durée"]), classe="detail"),
+            portion(f"{libres(d)} places", classe="detail"),
+            clic=("partir", rang),
+            aria_pressed="true" si rang == soi.départ sinon "false",
+        )
+
+    fonction siège(soi, place, d):
+        si place dans d["prises"]:
+            retourner bouton(place, genre="button", désactivé=vrai, étiquette=f"Place {place}, déjà prise")
+        retourner bouton(place, clic=("asseoir", place), étiquette=f"Place {place}", aria_pressed="true" si place dans soi.choisies sinon "false")
+
+    fonction rendu(soi):
+        d = DÉPARTS[soi.départ]
+        pont = [bloc([soi.siège(f"{r}{n}", d) pour n dans [1, 2, 3, 4]], classe="rangee") pour r dans RANGÉES]
+        somme = longueur(soi.choisies) * d["prix"]
+        résumé = f"Places {', '.joindre(soi.choisies)}" si soi.choisies sinon "Touchez une place libre."
+        retourner bloc(
+            bloc(titre2("Départs aujourd'hui"), bloc([soi.ligne(i, x) pour i, x dans énumérer(DÉPARTS)], classe="departs"), classe="quai"),
+            bloc(
+                bloc(pont, classe="coque", role="group", étiquette=f"Places à bord du {d['bateau']}"),
+                bloc(titre2(f"À bord du {d['bateau']}"), paragraphe(f"{d['heure']}, vers {d['vers']}"), paragraphe(résumé, role="status"), paragraphe(en_francs(somme), classe="somme"), classe="billet"),
+                classe="bord",
+            ),
+            classe="embarquer",
+        )

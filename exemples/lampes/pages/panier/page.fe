@@ -1,0 +1,13 @@
+depuis atlas importer Page, bloc, lien, paragraphe, titre1
+depuis atelier importer ABATS, COULEURS, PIEDS, en_francs, existe, total
+depuis composants.composer importer dessin
+
+
+fonction page(demande):
+    lampe = demande.session.obtenir("lampe", [])
+    si longueur(lampe) != 3 ou non existe(*lampe):
+        retourner Page(bloc(titre1("Votre panier est vide"), lien("Composer une lampe", "/", classe="action"), classe="panier"), titre="Panier")
+    abat, couleur, pied = lampe
+    détail = f"{ABATS[abat]['nom']} {COULEURS[couleur]['nom'].minuscules()}, pied {PIEDS[pied]['nom'].minuscules()}"
+    contenu = bloc(bloc(dessin(abat, couleur, pied, vrai), classe="vignette"), bloc(titre1("Votre lampe"), paragraphe(détail), paragraphe(en_francs(total(abat, pied)), classe="prix"), lien("Changer une pièce", "/", classe="action")), classe="panier")
+    retourner Page(contenu, titre="Panier")

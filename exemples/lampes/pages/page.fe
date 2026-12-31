@@ -1,0 +1,6 @@
+depuis atlas importer Page
+depuis composants.composer importer Composer, commander
+
+
+fonction page(demande):
+    retourner Page(Composer(), titre="Composer")

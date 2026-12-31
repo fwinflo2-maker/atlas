@@ -59,12 +59,33 @@ jobs:
         run: |
           export FERON="$GITHUB_WORKSPACE/feron/feron/target/debug/feron"
           cargo test --test site --no-fail-fast
-      - name: L'exemple
-        working-directory: atlas/exemples/marche
+      - name: Les exemples
+        working-directory: atlas/exemples
         run: |
           F="$GITHUB_WORKSPACE/feron/feron/target/debug/feron"
-          "$F" tester
-          "$F" formater --vérifier
-          "$F" formater --vérifier ../../cadre/atlas.fe
-          "$F" atlas routes
-          "$F" atlas construire && ls -R sortie
+          "$F" formater --vérifier ../cadre/atlas.fe
+          for site in */; do
+            echo "== $site"
+            (cd "$site" && "$F" tester && "$F" formater --vérifier && "$F" atlas routes)
+          done
+          cd marche && "$F" atlas construire && ls -R sortie
+      # Les images montrées dans la documentation : les sites, tels que servis.
+      - name: Photographier les exemples
+        if: runner.os == 'Linux'
+        working-directory: atlas/exemples
+        run: |
+          F="$GITHUB_WORKSPACE/feron/feron/target/debug/feron"; port=4100; mkdir ../captures
+          for site in */; do
+            port=$((port + 1)); nom=${site%/}
+            (cd "$site" && "$F" atlas servir --port $port) &
+            curl -s --retry 20 --retry-connrefused --retry-delay 1 -o /dev/null http://localhost:$port/
+            google-chrome --headless=new --no-sandbox --hide-scrollbars --window-size=1440,900 \
+              --force-device-scale-factor=2 --virtual-time-budget=4000 \
+              --screenshot="$PWD/../captures/$nom.png" http://localhost:$port/
+          done
+          ls -l ../captures; test "$(ls ../captures | wc -l)" = "$(ls -d */ | wc -l)"
+      - uses: actions/upload-artifact@v7
+        if: runner.os == 'Linux'
+        with:
+          name: captures
+          path: atlas/captures

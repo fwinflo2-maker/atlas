@@ -1,0 +1,12 @@
+depuis atlas importer Site
+depuis attentes importer contient, est_faux, est_vrai
+depuis programme_du_festival importer CONCERTS, se_croisent
+
+
+fonction test_accueil():
+    contient(Site().demander("GET", "/").contenu, "jouent en même temps")
+
+
+fonction test_croisements():
+    est_vrai(se_croisent(CONCERTS[0], CONCERTS[1]))
+    est_faux(se_croisent(CONCERTS[1], CONCERTS[2]))

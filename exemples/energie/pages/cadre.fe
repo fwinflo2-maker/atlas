@@ -1,0 +1,5 @@
+depuis atlas importer entête, lien, paragraphe, principal
+
+
+fonction cadre(demande, contenu):
+    retourner [entête(lien("Plein Jour", "/", classe="marque"), paragraphe("École des Palmiers, 64 panneaux")), principal(contenu)]

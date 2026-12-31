@@ -1,0 +1,37 @@
+@font-face { font-family: Overpass; src: url(/police.woff2) format("woff2"); font-weight: 100 900; font-display: block; }
+* { box-sizing: border-box; }
+:root { --eau: #0a5a63; --fond: #083f47; --brume: #dcebea; --gilet: #ff6b1a; }
+body { margin: 0; min-height: 100vh; display: grid; grid-template-rows: auto 1fr; color: #fff; background: var(--eau); font: 500 1.0625rem/1.4 Overpass, sans-serif; }
+body > header { display: flex; justify-content: space-between; align-items: baseline; padding: 1.5rem clamp(1.25rem, 4vw, 3.5rem); }
+.marque { font-weight: 800; font-size: 1.35rem; text-decoration: none; }
+nav { display: flex; gap: 1.75rem; }
+a { color: inherit; text-underline-offset: .3em; text-decoration-thickness: 1px; }
+main { display: grid; grid-template-rows: auto 1fr; padding: clamp(1rem, 4vh, 2.5rem) 0 0; outline: none; }
+main > :last-child { display: grid; }
+h1 { max-width: 15ch; margin: 0 0 clamp(2rem, 5vh, 3.5rem); padding: 0 clamp(1.25rem, 4vw, 3.5rem); font-size: clamp(2.75rem, 6.4vw, 6rem); line-height: .95; font-weight: 800; letter-spacing: -.035em; text-wrap: balance; }
+h2 { margin: 0 0 1rem; font-size: 1.35rem; font-weight: 700; }
+.embarquer { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: stretch; }
+.quai { padding: 0 clamp(1.25rem, 4vw, 3.5rem) 3rem; }
+.departs { display: grid; }
+.departs button { display: grid; grid-template-columns: 6.5rem 1fr 5rem 6rem; align-items: baseline; gap: 1rem; min-height: 4rem; padding: .9rem 1rem; border: 0; border-top: 1px solid #ffffff40; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.departs button:hover { background: #ffffff14; }
+.departs button[aria-pressed=true] { background: var(--brume); color: var(--fond); border-radius: .6rem; border-color: transparent; }
+.departs button[aria-pressed=true] + button { border-color: transparent; }
+.heure { font-size: 1.9rem; font-weight: 800; line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.vers { font-size: 1.35rem; font-weight: 600; }
+.detail { font-variant-numeric: tabular-nums; text-align: right; }
+.bord { display: flex; gap: clamp(1.25rem, 3vw, 3rem); padding: 2.5rem clamp(1.25rem, 3vw, 3rem) 0; margin-top: -9rem; background: var(--fond); border-radius: 3rem 0 0 0; overflow: hidden; }
+.coque { flex: none; display: grid; gap: .55rem; align-content: start; width: 17rem; padding: 7.5rem 1.6rem 3rem; background: var(--brume); clip-path: path("M136 0 C40 40 0 120 0 210 V900 H272 V210 C272 120 232 40 136 0 Z"); }
+.rangee { display: grid; grid-template-columns: 1fr 1fr 1.1rem 1fr 1fr; gap: .4rem; }
+.rangee :nth-child(3) { grid-column: 4; }
+.coque button { height: 2.75rem; padding: .15rem 0 0; border: 2px solid var(--eau); border-radius: .5rem .5rem .9rem .9rem; background: #fff; color: var(--fond); font: inherit; font-weight: 700; font-size: .95rem; cursor: pointer; }
+.coque button:hover:enabled { background: #ffe2d1; }
+.coque button:disabled { border-color: transparent; background: #0a5a6326; color: #0a5a63a0; cursor: not-allowed; }
+.coque button[aria-pressed=true] { border-color: var(--gilet); background: var(--gilet); color: #2b0f00; }
+.billet { padding-top: 5rem; min-width: 0; }
+.billet p { margin: 0 0 .75rem; }
+.billet h2 { font-size: 1.9rem; line-height: 1.05; }
+.somme { margin-top: 2rem !important; font-size: 2.75rem; font-weight: 800; letter-spacing: -.03em; color: var(--gilet); white-space: nowrap; }
+:focus-visible { outline: 3px solid var(--gilet); outline-offset: 2px; }
+@media (max-width: 66rem) { .embarquer { grid-template-columns: 1fr; } .bord { margin-top: 0; border-radius: 0; } }
+@media (max-width: 40rem) { .departs button { grid-template-columns: 5rem 1fr auto; } .departs .detail:last-child { display: none; } .bord { flex-direction: column-reverse; } .billet { padding-top: 0; } .coque { margin: auto; } }
