@@ -1,0 +1,55 @@
+# Ce qui suit les départs : la ligne, les prix, la vie à bord.
+depuis atlas importer balise, bloc, lien, paragraphe, pied, portion, puces, section, tableau, titre2, titre3
+depuis horaires importer DÉPARTS, en_francs, en_heures
+
+# Où se trouve chaque ponton sur le tracé, et de quel côté s'écrit son nom.
+PONTONS = {"Calavi": (150, 330, "start"), "Ganvié": (450, 300, "start"), "So-Ava": (400, 95, "start"), "Porto-Novo": (1090, 170, "end")}
+LIGNES = {"Ganvié": "M150 330 C240 250 340 360 450 300", "So-Ava": "M150 330 C190 190 300 210 400 95", "Porto-Novo": "M150 330 C420 520 760 430 1090 170"}
+À_BORD = [
+    ("Un gilet par place", "Il est sous votre siège. L'équipage vérifie avant de larguer."),
+    ("Le vélo monte aussi", "Six crochets à l'arrière, sans supplément."),
+    ("De l'ombre", "Le toit couvre toutes les rangées. Les côtés restent ouverts."),
+]
+
+
+fonction texte_du_plan(nom, x, y, ancre):
+    retourner balise("text", nom, x=x + (24 si ancre == "start" sinon -24), y=y + 10, text_anchor=ancre)
+
+
+fonction la_ligne():
+    plan = balise(
+        "svg",
+        balise("path", d="M90 250 C120 60 420 -10 640 50 C860 100 1040 60 1180 150 C1240 240 1100 330 900 360 C740 380 640 470 480 450 C260 440 60 410 90 250 Z", classe="lac"),
+        [balise("path", d=d, classe="trajet") pour d dans LIGNES.valeurs()],
+        [[balise("circle", cx=x, cy=y, r=11), texte_du_plan(nom, x, y, ancre)] pour nom, (x, y, ancre) dans PONTONS.éléments()],
+        viewBox="0 0 1280 500",
+        role="img",
+        étiquette="Trois lignes partent de Calavi, vers Ganvié, So-Ava et Porto-Novo",
+    )
+    retourner section(titre2("Trois lignes, un seul lac."), plan, paragraphe("Tracé simplifié, sans échelle."), classe="ligne")
+
+
+# Une ligne de prix par destination, lue dans les départs du jour.
+fonction tarifs():
+    vus, lignes = [], []
+    pour d dans DÉPARTS:
+        si d["vers"] pas dans vus:
+            vus.ajouter(d["vers"])
+            heures = ", ".joindre([x["heure"] pour x dans DÉPARTS si x["vers"] == d["vers"]])
+            lignes.ajouter([d["vers"], heures, en_heures(d["durée"]), en_francs(d["prix"])])
+    retourner section(titre2("Un prix par village."), bloc(tableau(["Vers", "Départs", "Traversée", "Aller"], lignes), classe="liste"), classe="tarifs")
+
+
+fonction à_bord():
+    retourner section(titre2("Assis, au sec, à l'heure."), puces([[titre3(nom), paragraphe(phrase)] pour nom, phrase dans À_BORD]), classe="confort")
+
+
+fonction quai():
+    retourner pied(
+        titre2("On largue à 7 h 15."),
+        bloc(
+            paragraphe("Embarcadère d'Abomey-Calavi", balise("br"), "Soyez au ponton dix minutes avant"),
+            paragraphe(lien("Choisir sa place", "#haut")),
+            paragraphe(portion("La Lagunaire est une compagnie inventée. Ce site est un exemple écrit en Feron, avec Atlas."), classe="aveu"),
+        ),
+    )

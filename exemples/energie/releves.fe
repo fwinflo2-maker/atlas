@@ -21,6 +21,9 @@ PÉRIODES = {
     },
 }
 
+# Où part le courant d'aujourd'hui : ces parts font le total du jour.
+POSTES = [("Cuisine", 52), ("Salles de classe", 47), ("Ateliers", 29), ("Éclairage de la cour", 15)]
+
 
 fonction nombre(n):
     écrit = texte(n)

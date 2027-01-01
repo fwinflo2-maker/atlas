@@ -1,7 +1,8 @@
 depuis atlas importer Page, bloc, paragraphe, portion, titre1
 depuis composants.grille importer Grille
+depuis sections importer affiches, billets, route
 
 
 fonction page(demande):
-    affiche = bloc(titre1(portion("Grand"), " ", portion("Bruit")), paragraphe("Trois nuits de musique à Cotonou, du 12 au 14 mars."), classe="affiche")
-    retourner Page([affiche, Grille()], titre="Le programme")
+    affiche = bloc(titre1(portion("Grand"), " ", portion("Bruit")), paragraphe("Trois nuits de musique à Cotonou, du 12 au 14 mars."), classe="affiche", id="haut")
+    retourner Page([affiche, Grille(), affiches(), billets(), route()], titre="Le programme")

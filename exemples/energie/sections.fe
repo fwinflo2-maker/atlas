@@ -1,0 +1,53 @@
+# Ce qui suit le suivi : où part le courant, l'année mois par mois, le surplus.
+depuis atlas importer balise, bloc, lien, paragraphe, pied, portion, puces, section, titre2
+depuis releves importer POSTES, PÉRIODES, nombre
+
+ANNÉE = PÉRIODES["année"]
+
+
+fonction postes():
+    fort_poste = maximum([v pour _, v dans POSTES])
+    lignes = [[portion(nom), portion(portion(style=f"width:{arrondir(v / fort_poste * 100)}%"), classe="barre"), portion(f"{v} kWh")] pour nom, v dans POSTES]
+    retourner section(titre2("La cuisine passe devant."), puces(lignes, classe="postes"), classe="ou")
+
+
+# Deux colonnes par mois. L'étiquette dit les chiffres à qui ne voit pas.
+fonction mois():
+    produit, consommé = ANNÉE["produit"], ANNÉE["consommé"]
+    gagnés = longueur([i pour i dans intervalle(12) si produit[i] > consommé[i]])
+    plafond = maximum(produit + consommé)
+    colonnes = []
+    pour i, nom dans énumérer(ANNÉE["repères"]):
+        barres = bloc(
+            portion(style=f"height:{arrondir(produit[i] / plafond * 100, 1)}%", classe="p"),
+            portion(style=f"height:{arrondir(consommé[i] / plafond * 100, 1)}%", classe="c"),
+            classe="paire",
+            role="img",
+            étiquette=f"{nom} : {nombre(produit[i])} kWh produits, {nombre(consommé[i])} consommés",
+        )
+        colonnes.ajouter([barres, portion(nom)])
+    retourner section(
+        bloc(titre2(f"{gagnés} mois sur 12, le toit suffit."), paragraphe(portion(classe="cle produit"), "produit ", portion(classe="cle consomme"), "consommé"), classe="haut"),
+        puces(colonnes, classe="mois"),
+        classe="an",
+    )
+
+
+fonction surplus():
+    reste = somme(ANNÉE["produit"]) - somme(ANNÉE["consommé"])
+    retourner section(
+        titre2(f"{nombre(reste)} kWh partis chez les voisins."),
+        paragraphe("Ce que l'école n'emploie pas repart dans le quartier. Pendant les vacances, c'est plus de la moitié du soleil reçu."),
+        classe="surplus",
+    )
+
+
+fonction bas():
+    retourner pied(
+        titre2("Demain, grand soleil."),
+        bloc(
+            paragraphe("Relevés toutes les heures, du lever au coucher", balise("br"), "École des Palmiers, 64 panneaux"),
+            paragraphe(lien("Revenir au relevé du jour", "#haut")),
+            paragraphe("L'école et ses relevés sont inventés. Ce site est un exemple écrit en Feron, avec Atlas.", classe="aveu"),
+        ),
+    )

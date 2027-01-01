@@ -1,6 +1,8 @@
-depuis atlas importer Page, titre1
+depuis atlas importer Page, bloc, titre1
 depuis composants.embarquer importer Embarquer
+depuis sections importer la_ligne, quai, tarifs, à_bord
 
 
 fonction page(demande):
-    retourner Page([titre1("L'eau est le plus court chemin."), Embarquer()], titre="Départs")
+    départ = bloc(titre1("L'eau est le plus court chemin."), Embarquer(), classe="depart", id="haut")
+    retourner Page([départ, la_ligne(), tarifs(), à_bord(), quai()], titre="Départs")

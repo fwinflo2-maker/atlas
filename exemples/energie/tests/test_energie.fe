@@ -1,6 +1,6 @@
 depuis atlas importer Site
 depuis attentes importer contient, égal
-depuis releves importer part
+depuis releves importer POSTES, PÉRIODES, part
 
 
 fonction test_accueil():
@@ -9,3 +9,7 @@ fonction test_accueil():
 
 fonction test_part():
     égal(part({"produit": [1, 5], "consommé": [3, 1]}), 150)
+
+
+fonction test_postes():
+    égal(somme([v pour _, v dans POSTES]), somme(PÉRIODES["jour"]["consommé"]))

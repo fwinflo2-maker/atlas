@@ -1,13 +1,14 @@
 @font-face { font-family: Overpass; src: url(/police.woff2) format("woff2"); font-weight: 100 900; font-display: block; }
 * { box-sizing: border-box; }
 :root { --eau: #0a5a63; --fond: #083f47; --brume: #dcebea; --gilet: #ff6b1a; }
-body { margin: 0; min-height: 100vh; display: grid; grid-template-rows: auto 1fr; color: #fff; background: var(--eau); font: 500 1.0625rem/1.4 Overpass, sans-serif; }
+body { margin: 0; color: #fff; background: var(--eau); font: 500 1.0625rem/1.4 Overpass, sans-serif; }
 body > header { display: flex; justify-content: space-between; align-items: baseline; padding: 1.5rem clamp(1.25rem, 4vw, 3.5rem); }
 .marque { font-weight: 800; font-size: 1.35rem; text-decoration: none; }
 nav { display: flex; gap: 1.75rem; }
 a { color: inherit; text-underline-offset: .3em; text-decoration-thickness: 1px; }
-main { display: grid; grid-template-rows: auto 1fr; padding: clamp(1rem, 4vh, 2.5rem) 0 0; outline: none; }
-main > :last-child { display: grid; }
+main { outline: none; }
+.depart { display: grid; grid-template-rows: auto 1fr; min-height: calc(100vh - 5rem); padding: clamp(1rem, 4vh, 2.5rem) 0 0; }
+.depart > :last-child { display: grid; }
 h1 { max-width: 15ch; margin: 0 0 clamp(2rem, 5vh, 3.5rem); padding: 0 clamp(1.25rem, 4vw, 3.5rem); font-size: clamp(2.75rem, 6.4vw, 6rem); line-height: .95; font-weight: 800; letter-spacing: -.035em; text-wrap: balance; }
 h2 { margin: 0 0 1rem; font-size: 1.35rem; font-weight: 700; }
 .embarquer { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); align-items: stretch; }
@@ -35,3 +36,29 @@ h2 { margin: 0 0 1rem; font-size: 1.35rem; font-weight: 700; }
 :focus-visible { outline: 3px solid var(--gilet); outline-offset: 2px; }
 @media (max-width: 66rem) { .embarquer { grid-template-columns: 1fr; } .bord { margin-top: 0; border-radius: 0; } }
 @media (max-width: 40rem) { .departs button { grid-template-columns: 5rem 1fr auto; } .departs .detail:last-child { display: none; } .bord { flex-direction: column-reverse; } .billet { padding-top: 0; } .coque { margin: auto; } }
+
+/* La suite de la page. */
+section, footer { --marge: clamp(1.25rem, 4vw, 3.5rem); padding: clamp(4rem, 8vw, 7rem) var(--marge); }
+:is(section, footer) > h2 { margin: 0; font-size: clamp(2.5rem, 6.2vw, 6rem); font-weight: 800; line-height: .95; letter-spacing: -.04em; text-wrap: balance; }
+.ligne { background: var(--brume); color: var(--fond); }
+.ligne svg { display: block; width: 100%; margin: 2.5rem 0 1rem; overflow: visible; }
+.lac { fill: #8cc7c9; }
+.trajet { fill: none; stroke: var(--gilet); stroke-width: 7; stroke-linecap: round; stroke-dasharray: 1 16; }
+.ligne circle { fill: var(--fond); }
+.ligne text { fill: var(--fond); font-size: 34px; font-weight: 800; letter-spacing: -.02em; }
+.ligne p { margin: 0; }
+.liste { margin-top: 3rem; overflow-x: auto; }
+table { width: 100%; min-width: 36rem; border-collapse: collapse; font-size: 1.35rem; font-variant-numeric: tabular-nums; }
+th { padding: 0 1rem .75rem 0; font-size: 1rem; font-weight: 500; text-align: left; }
+td { padding: 1.3rem 1rem 1.1rem 0; border-top: 1px solid #ffffff60; }
+td:first-child { font-size: 2.1rem; font-weight: 800; letter-spacing: -.03em; }
+:is(th, td):last-child { padding-right: 0; text-align: right; font-weight: 800; }
+.confort { background: var(--gilet); color: #2b0f00; }
+.confort ul { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem clamp(2rem, 4vw, 4rem); margin: clamp(3rem, 6vw, 5rem) 0 0; padding: 0; list-style: none; }
+.confort h3 { margin: 0 0 .5rem; font-size: 1.9rem; font-weight: 800; line-height: 1.05; letter-spacing: -.03em; }
+.confort p { margin: 0; max-width: 22rem; font-size: 1.15rem; }
+footer { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 2.5rem 4rem; align-items: end; padding-bottom: 3rem; background: var(--fond); }
+footer > h2 { font-size: clamp(3rem, 9vw, 9rem); }
+footer p { margin: 0 0 1rem; font-size: 1.15rem; }
+footer .aveu { margin: 0; font-size: 1rem; color: #a9cfd0; }
+@media (max-width: 52rem) { .confort ul, footer { grid-template-columns: minmax(0, 1fr); } .ligne svg { width: 160%; margin-left: -12%; } .ligne { overflow: hidden; } .ligne text { font-size: 42px; } }

@@ -1,6 +1,7 @@
-depuis atlas importer Page
+depuis atlas importer Page, bloc
 depuis composants.courbe importer Suivi
+depuis sections importer bas, mois, postes, surplus
 
 
 fonction page(demande):
-    retourner Page(Suivi(), titre="Suivi")
+    retourner Page([bloc(Suivi(), classe="ouverture", id="haut"), postes(), mois(), surplus(), bas()], titre="Suivi")

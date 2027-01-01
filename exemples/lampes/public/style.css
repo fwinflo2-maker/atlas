@@ -5,8 +5,9 @@ body > header { position: absolute; z-index: 1; inset: 0 0 auto; display: flex; 
 .marque { font-size: 1.75rem; font-weight: 700; letter-spacing: -.04em; text-decoration: none; }
 nav { display: flex; gap: 1.75rem; }
 a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: .3em; }
-main { display: grid; outline: none; }
-main > *, .composer { display: grid; min-height: 100vh; }
+main { outline: none; }
+#haut, #haut > *, .panier { display: grid; }
+.composer, .panier { display: grid; min-height: 100vh; }
 .composer { grid-template-columns: minmax(0, 1.25fr) minmax(22rem, 1fr); }
 .scene { position: relative; display: grid; place-items: end center; background: var(--fond); padding: 6rem 2rem 3rem; transition: background .5s; }
 .scene svg { width: min(100%, 78vh); max-height: 78vh; }
@@ -32,3 +33,31 @@ button[aria-pressed=true] { background: #1d1b20; color: #fff; }
 :focus-visible { outline: 3px solid #1d6fe0; outline-offset: 3px; }
 @media (max-width: 52rem) { .composer, .panier { grid-template-columns: 1fr; } .scene svg { max-height: 48vh; } .reglages { padding-top: 2rem; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* La suite de la page. */
+section, footer { --marge: clamp(1.25rem, 4vw, 3.5rem); }
+h2 { margin: 0; font-size: clamp(2.5rem, 6vw, 5.8rem); line-height: .94; letter-spacing: -.05em; font-weight: 700; text-wrap: balance; }
+h3 { margin: 0; font-size: 1.5rem; line-height: 1.1; letter-spacing: -.03em; }
+section p { margin: 0; }
+.chapeau { padding: clamp(4rem, 9vw, 8rem) var(--marge) 3rem; }
+.chapeau h2 { max-width: 11em; }
+.tuiles { display: grid; grid-template-columns: repeat(3, 1fr); }
+.tuiles article { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 0 1rem; padding: 3rem 2rem 1.5rem; background: var(--fond); }
+.tuiles svg { grid-column: 1 / -1; width: 100%; max-height: 25rem; margin-bottom: 1.5rem; }
+.gestes { padding: clamp(4rem, 9vw, 8rem) var(--marge); background: #e5432d; color: #1d0805; }
+.gestes ol { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem clamp(2rem, 5vw, 5rem); margin: clamp(3rem, 7vw, 6rem) 0 0; padding: 0; list-style: none; }
+.gestes h3 { padding-bottom: 1rem; margin-bottom: 1rem; border-bottom: 3px solid; font-size: clamp(2rem, 3.4vw, 3.2rem); }
+.gestes p { max-width: 24rem; font-size: 1.15rem; }
+.unite { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3rem clamp(3rem, 8vw, 8rem); align-items: start; padding: clamp(4rem, 9vw, 8rem) var(--marge); }
+.unite h2 { font-size: clamp(2.2rem, 4.6vw, 4.4rem); }
+.unite p { max-width: 26rem; margin-top: 1.5rem; font-size: 1.15rem; }
+.unite ul { margin: 0; padding: 0; list-style: none; }
+.unite li { display: flex; justify-content: space-between; gap: 1rem; padding: 1.1rem 0; border-top: 1.5px solid #1d1b20; font-size: 1.4rem; }
+.unite li:last-child { border-bottom: 1.5px solid #1d1b20; }
+.unite li > :last-child { font-weight: 700; white-space: nowrap; }
+footer { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 1.5rem 3rem; padding: 2rem var(--marge) 2.5rem; background: #1d1b20; color: #fff; overflow: hidden; }
+footer p { margin: 0; }
+.enseigne { flex: 1 0 100%; font-size: 31vw; font-weight: 700; line-height: .84; letter-spacing: -.07em; color: #fff1a8; }
+footer .action { background: #fff1a8; color: #1d1b20; }
+.aveu { max-width: 26rem; color: #c9c5bd; }
+@media (max-width: 52rem) { .tuiles { grid-template-columns: 1fr 1fr; } .tuiles article { padding: 2rem 1rem 1rem; } .tuiles h3 { grid-column: 1 / -1; font-size: 1.2rem; } .gestes ol, .unite { grid-template-columns: minmax(0, 1fr); } .unite li { font-size: 1.15rem; } }

@@ -1,0 +1,60 @@
+# Ce qui suit l'atelier : des lampes déjà composées, leur fabrication, les
+# pièces à l'unité.
+depuis atelier importer ABATS, COULEURS, PIEDS, en_francs, total
+depuis atlas importer article, bloc, lien, paragraphe, pied, portion, puces, section, étapes, titre2, titre3
+depuis composants.composer importer dessin
+
+# Abat-jour, couleur, pied, allumée.
+COMPOSÉES = [
+    ("globe", "ciel", "arc", vrai),
+    ("cône", "olive", "tige", vrai),
+    ("dôme", "aubergine", "bloc", faux),
+    ("cône", "tomate", "arc", vrai),
+    ("globe", "aubergine", "tige", faux),
+    ("dôme", "olive", "arc", vrai),
+]
+GESTES = [
+    ("Tourner", "L'abat-jour part d'un disque d'acier, poussé sur un tour jusqu'à sa forme."),
+    ("Peindre", "Deux couches de poudre, cuites au four. La couleur tient aux chocs et au soleil."),
+    ("Monter", "Une vis par pièce. Vous pouvez tout défaire avec la clé livrée dans la boîte."),
+]
+
+
+fonction tuile(abat, couleur, pied_choisi, allumée):
+    retourner article(
+        dessin(abat, couleur, pied_choisi, allumée),
+        titre3(f"{ABATS[abat]['nom']} {COULEURS[couleur]['nom'].minuscules()}"),
+        paragraphe(en_francs(total(abat, pied_choisi))),
+        style=f"--fond:{COULEURS[couleur]['fond'] si allumée sinon '#d8d6dc'}",
+    )
+
+
+fonction composées():
+    nombre = longueur(ABATS) * longueur(COULEURS) * longueur(PIEDS)
+    retourner section(
+        bloc(titre2(f"{nombre} lampes possibles. En voici six."), classe="chapeau"),
+        bloc([tuile(*c) pour c dans COMPOSÉES], classe="tuiles"),
+        classe="composees",
+    )
+
+
+fonction fabrication():
+    retourner section(titre2("Trois gestes, un atelier."), étapes([[titre3(nom), paragraphe(texte_du_geste)] pour nom, texte_du_geste dans GESTES]), classe="gestes")
+
+
+fonction à_l_unité():
+    lignes = [[portion("Abat-jour " + p["nom"].minuscules()), portion(en_francs(p["prix"]))] pour p dans ABATS.valeurs()]
+    lignes += [[portion("Pied " + p["nom"].minuscules()), portion(en_francs(p["prix"]))] pour p dans PIEDS.valeurs()]
+    retourner section(
+        bloc(titre2("Une pièce casse, on change la pièce."), paragraphe("Chaque abat-jour va sur chaque pied, y compris ceux d'il y a dix ans.")),
+        puces(lignes),
+        classe="unite",
+    )
+
+
+fonction bas():
+    retourner pied(
+        paragraphe("Lueur", classe="enseigne", aria_hidden="true"),
+        paragraphe(lien("Composer une lampe", "#haut", classe="action")),
+        paragraphe("Lueur est une marque inventée. Ce site est un exemple écrit en Feron, avec Atlas.", classe="aveu"),
+    )

@@ -1,0 +1,44 @@
+# Ce qui suit le programme : l'affiche des trois nuits, les billets, la route.
+depuis atlas importer article, bloc, lien, paragraphe, pied, portion, puces, section, titre2, titre3
+depuis programme_du_festival importer CONCERTS, NUITS, SCÈNES, à
+
+DATES = ["12 mars", "13 mars", "14 mars"]
+BILLETS = [
+    ("Une nuit", "8 000 F", "Celle que vous voulez, toutes les scènes."),
+    ("Trois nuits", "20 000 F", "Le bracelet, et le tee-shirt avec."),
+    ("Moins de 12 ans", "0 F", "Un casque antibruit prêté à l'entrée."),
+]
+
+
+# Tous les noms d'une nuit, dans l'ordre où ils jouent.
+fonction nuit(rang):
+    joués = trier([(c["début"], c["nom"]) pour c dans CONCERTS si c["nuit"] == rang])
+    retourner section(
+        bloc(titre2(NUITS[rang]), paragraphe(f"{DATES[rang]}, dès {à(joués[0][0])}"), classe="jour"),
+        puces([nom pour _, nom dans joués], classe="noms"),
+        classe=f"nuit n{rang}",
+    )
+
+
+fonction affiches():
+    retourner [nuit(r) pour r dans intervalle(longueur(NUITS))]
+
+
+fonction billets():
+    retourner section(
+        titre2("Les billets"),
+        bloc([article(titre3(nom), paragraphe(prix, classe="prix"), paragraphe(phrase)) pour nom, prix, phrase dans BILLETS], classe="souches"),
+        classe="billets",
+    )
+
+
+fonction route():
+    retourner pied(
+        paragraphe(portion("12"), portion("13"), portion("14"), classe="geant", aria_hidden="true"),
+        bloc(
+            paragraphe(f"Anciens entrepôts du port, Cotonou. {longueur(SCÈNES)} scènes à deux minutes à pied l'une de l'autre."),
+            paragraphe(lien("Revoir le programme", "#haut")),
+            paragraphe("Grand Bruit est un festival inventé. Ce site est un exemple écrit en Feron, avec Atlas."),
+            classe="infos",
+        ),
+    )

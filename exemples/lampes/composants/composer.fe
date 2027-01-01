@@ -28,14 +28,16 @@ fonction dessin_pied(pied):
 
 fonction dessin(abat, couleur, pied, allumée):
     teinte = COULEURS[couleur]["teinte"]
+    # Un nom par lampe : la page en montre plusieurs.
+    faisceau = f"faisceau-{abat}-{couleur}-{pied}"
     lumière = rien
     si allumée:
-        lumière = balise("circle", cx=300, cy=182, r=190, fill="#fff6c9", opacity="0.75") si abat == "globe" sinon tracé("M150 249 H450 L585 600 H15 Z", fill="url(#faisceau)")
+        lumière = balise("circle", cx=300, cy=182, r=190, fill="#fff6c9", opacity="0.75") si abat == "globe" sinon tracé("M150 249 H450 L585 600 H15 Z", fill=f"url(#{faisceau})")
     dégradé = balise(
         "linearGradient",
         balise("stop", offset="0", stop_color="#fff3b0", stop_opacity="1"),
         balise("stop", offset="1", stop_color="#fff3b0", stop_opacity="0"),
-        id="faisceau",
+        id=faisceau,
         x1=0,
         y1=0,
         x2=0,

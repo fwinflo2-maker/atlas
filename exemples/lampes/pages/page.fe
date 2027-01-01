@@ -1,6 +1,7 @@
-depuis atlas importer Page
+depuis atlas importer Page, bloc
 depuis composants.composer importer Composer, commander
+depuis sections importer bas, composées, fabrication, à_l_unité
 
 
 fonction page(demande):
-    retourner Page(Composer(), titre="Composer")
+    retourner Page([bloc(Composer(), id="haut"), composées(), fabrication(), à_l_unité(), bas()], titre="Composer")
