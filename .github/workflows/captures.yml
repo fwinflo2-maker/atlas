@@ -25,7 +25,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           mkdir -p ../feron ../outils captures
-          gh release download -R fwinflo2-maker/feron -p 'feron-*-linux-x64.tar.gz' -O - | tar xz -C ../feron
+          gh release download -R fwinflo2-maker/feron -p 'feron-[0-9]*-linux-x64.tar.gz' -O - | tar xz -C ../feron
           echo "FERON=$(find "$(realpath ../feron)" -type f -name feron | head -1)" >> "$GITHUB_ENV"
           cp .github/captures/capturer.mjs ../outils/ && cd ../outils && npm i --no-audit --no-fund playwright-core sharp
       - name: Essayer le site
