@@ -11,7 +11,7 @@ ANGLES = {"corail": (-28, 12), "menthe": (32, 22), "soleil": (205, 14), "encre":
 
 
 fonction démontée():
-    vue = scène("La radio jaune, ses cinq pièces écartées", *la_radio(COULEURS["soleil"], vrai), angle=58, élévation=16, distance=10.4, cible=(0, 0.25, 0), **LUMIÈRE)
+    vue = scène("La radio jaune, ses cinq pièces écartées", *la_radio(COULEURS["soleil"], vrai), angle=58, élévation=16, distance=11.6, cible=(0, 0, 0), **LUMIÈRE)
     liste = puces([[portion(nom, classe="piece"), portion(RÔLES[nom]), portion(en_francs(prix), classe="cout")] pour nom, prix dans PIÈCES], classe="detachees")
     retourner section(titre2("Rien n'est collé."), vue, liste, classe="ouverte")
 
@@ -27,7 +27,7 @@ fonction couleurs():
 
 
 fonction détail():
-    vue = scène("Les molettes et le cadran, de près", *la_radio(COULEURS["encre"]), angle=-30, élévation=18, distance=6.6, cible=(-1.15, 0.1, 0.4), **LUMIÈRE)
+    vue = scène("Les molettes et le cadran, de près", *la_radio(COULEURS["encre"]), angle=-30, élévation=18, distance=6.9, cible=(-1.7, 0.2, 0.4), **LUMIÈRE)
     retourner section(vue, bloc(titre2("Une molette, un cran, une station."), paragraphe("Pas d'écran ni de menu. On tourne jusqu'au déclic, et la musique arrive.")), classe="detail")
 
 

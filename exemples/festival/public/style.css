@@ -7,7 +7,7 @@ main { overflow-x: clip; outline: none; }
 h1 { margin: 0; font-weight: 900; line-height: .78; letter-spacing: -.05em; text-transform: lowercase; }
 h1 span { display: block; }
 h1 span:first-child { font-size: 15vw; font-stretch: 50%; }
-h1 span:last-child { font-size: 21.3vw; font-stretch: 150%; margin-top: .02em; }
+h1 span:last-child { font-size: 21.3vw; font-stretch: 150%; margin-top: .09em; }
 .affiche p { position: absolute; top: clamp(1.25rem, 3vw, 2.5rem); left: 33vw; max-width: 19ch; margin: 0; font-size: clamp(1.1rem, 2.4vw, 2.1rem); line-height: 1.05; font-weight: 800; }
 .programme { padding: clamp(1.5rem, 3vw, 2.5rem) clamp(1rem, 2.5vw, 2rem) 3rem; background: var(--bleu); color: #fff; }
 .nuits { display: flex; flex-wrap: wrap; gap: .25rem 2rem; margin-bottom: 1.5rem; }
@@ -45,7 +45,7 @@ h2, h3 { margin: 0; font-weight: 900; line-height: .9; letter-spacing: -.04em; }
 .souches p { margin: 0; }
 .souches .prix { padding-bottom: 2.2rem; font-size: clamp(2.4rem, 4.6vw, 4.5rem); font-weight: 900; font-stretch: 80%; line-height: 1; letter-spacing: 0; color: var(--soleil); white-space: nowrap; }
 footer { background: var(--bleu); color: #fff; padding-bottom: 2.5rem; }
-.geant { display: flex; justify-content: space-between; margin: 0; font-size: 29vw; font-weight: 900; font-stretch: 62%; line-height: .8; letter-spacing: -.06em; }
+.geant { display: flex; justify-content: space-between; margin: 0; font-size: 27.5vw; font-weight: 900; font-stretch: 62%; line-height: .8; letter-spacing: -.06em; }
 .geant :nth-child(1) { color: var(--soleil); } .geant :nth-child(2) { color: var(--menthe); } .geant :nth-child(3) { color: var(--rose); }
 .infos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem 3rem; margin-top: 3rem; }
 .infos p { margin: 0; }
