@@ -1,0 +1,46 @@
+# Ce qui suit la vitrine : les pièces, les couleurs, un détail, la fiche.
+depuis atlas importer article, bloc, lien, paragraphe, pied, portion, puces, scène, section, tableau, titre2, titre3
+depuis composants.radio importer la_radio
+depuis pieces importer COULEURS, FICHE, PIÈCES, PRIX, RÔLES, en_francs
+
+LUMIÈRE = {"soleil": (5, 6, 8), "force": 1.1, "ambiance": 0.5}
+# Chaque couleur se montre sous un autre angle.
+ANGLES = {"corail": (-28, 12), "menthe": (32, 22), "soleil": (205, 14), "encre": (-52, 8)}
+
+
+fonction démontée():
+    vue = scène("La radio jaune, ses cinq pièces écartées", *la_radio(COULEURS["soleil"], vrai), angle=58, élévation=16, distance=14.5, cible=(0, 0.1, 0), **LUMIÈRE)
+    liste = puces([[portion(nom, classe="piece"), portion(RÔLES[nom]), portion(en_francs(prix), classe="cout")] pour nom, prix dans PIÈCES], classe="detachees")
+    retourner section(titre2("Rien n'est collé."), vue, liste, classe="ouverte")
+
+
+fonction couleur(clé, c):
+    angle, élévation = ANGLES[clé]
+    vue = scène(f"La radio, couleur {c['nom'].minuscules()}", *la_radio(c), angle=angle, élévation=élévation, distance=12.5, cible=(0, 0.3, 0), **LUMIÈRE)
+    retourner article(vue, titre3(c["nom"]), style=f"--fond:{c['fond']};--encre:{c['encre']}")
+
+
+fonction couleurs():
+    retourner section([couleur(k, c) pour k, c dans COULEURS.éléments()], classe="palette", étiquette="Les quatre couleurs")
+
+
+fonction détail():
+    vue = scène("Les molettes et le cadran, de près", *la_radio(COULEURS["encre"]), angle=-30, élévation=18, distance=6.2, cible=(0.55, 0.15, 0.4), **LUMIÈRE)
+    retourner section(vue, bloc(titre2("Une molette, un cran, une station."), paragraphe("Pas d'écran ni de menu. On tourne jusqu'au déclic, et la musique arrive.")), classe="detail")
+
+
+fonction fiche():
+    retourner section(titre2("En clair"), bloc(tableau(["Quoi", "Combien"], FICHE), classe="mesures"), classe="fiche")
+
+
+fonction emporter():
+    retourner pied(
+        paragraphe("onde", classe="geant", aria_hidden="true"),
+        bloc(
+            paragraphe(en_francs(PRIX), classe="prix"),
+            lien("Choisir sa couleur", "#haut", classe="geste"),
+            paragraphe("Onde est une marque inventée. Ce site est un exemple écrit en Feron, avec Atlas.", classe="aveu"),
+            classe="fin",
+        ),
+        classe="emporter",
+    )

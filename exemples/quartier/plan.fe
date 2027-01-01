@@ -13,6 +13,15 @@ HEURES = {
     "nuit": {"nom": "21 h", "soleil": (-5, 7, -3), "jour": "#8fb0ff", "force": 0.22, "ciel": "#5a78c8", "ambiance": 0.2, "haut": "#0a1430", "bas": "#27386e", "encre": "#fdf3dc", "nuit": vrai},
 }
 
+# Ce qui reste à vendre : immeuble, pièces, étage, surface et prix.
+LOGEMENTS = [
+    ("aube", 3, "1er", 74, 38500000),
+    ("halle", 3, "2e", 78, 44500000),
+    ("cour", 4, "4e", 92, 52000000),
+    ("ponton", 4, "rez-de-chaussée", 104, 61000000),
+    ("cour", 5, "7e", 128, 79000000),
+]
+
 
 fonction en_francs(prix):
     écrit = texte(prix)

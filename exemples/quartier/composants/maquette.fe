@@ -29,7 +29,8 @@ fonction lampadaire(x, z, nuit):
     )
 
 
-fonction immeuble(clé, i, nuit, choisi):
+# `choisi` vaut rien quand l'immeuble est montré seul, sans repère.
+fonction immeuble(clé, i, nuit, choisi=rien):
     large, profond, haut = i["large"], i["profond"], 0.62
     pièces = []
     pour é dans intervalle(i["étages"]):
@@ -44,14 +45,13 @@ fonction immeuble(clé, i, nuit, choisi):
     sommet = i["étages"] * haut
     pour n dans intervalle(3):
         pièces.ajouter(boîte(large * 0.24, 0.04, profond * 0.55, place=((n - 1) * large * 0.29, sommet + 0.2, 0), tourne=(18, 0, 0), couleur="#1d3f6e", brillance=0.85))
-    pièces.ajouter(cylindre(0.09, 0.1, sommet=0, place=(0, sommet + 1.15, 0), tourne=(180, 0, 0), taille=3.4 si choisi sinon 0.001, couleur="#ff5a36", éclat=0.6, flotte=0.1, clé="repère"))
+    si choisi != rien:
+        pièces.ajouter(cylindre(0.09, 0.1, sommet=0, place=(0, sommet + 1.15, 0), tourne=(180, 0, 0), taille=3.4 si choisi sinon 0.001, couleur="#ff5a36", éclat=0.6, flotte=0.1, clé="repère"))
     retourner groupe(*pièces, place=(i["place"][0], 0, i["place"][1]), taille=1.04 si choisi sinon 1, clé=clé)
 
 
-fonction dessiner(heure, choisi):
-    h = HEURES[heure]
-    nuit = h["nuit"]
-    i = IMMEUBLES[choisi]
+# Le quartier entier. Sans immeuble choisi, aucun repère.
+fonction quartier(nuit, choisi=rien):
     formes = [
         boîte(13.4, 0.5, 13.4, 0.22, place=(0, -0.42, 0), couleur="#caa77c"),
         boîte(13, 0.22, 13, 0.1, place=(0, -0.12, 0), couleur="#9cc777", brillance=0.05),
@@ -68,10 +68,16 @@ fonction dessiner(heure, choisi):
     ]
     formes += [arbre(x, z, t, n) pour n, (x, z, t) dans énumérer(ARBRES)]
     formes += [lampadaire(x, z, nuit) pour x, z dans LAMPADAIRES]
-    formes += [immeuble(c, x, nuit, c == choisi) pour c, x dans IMMEUBLES.éléments()]
+    formes += [immeuble(c, x, nuit, rien si choisi == rien sinon c == choisi) pour c, x dans IMMEUBLES.éléments()]
+    retourner formes
+
+
+fonction dessiner(heure, choisi):
+    h = HEURES[heure]
+    i = IMMEUBLES[choisi]
     retourner scène(
         f"Maquette du quartier à {h['nom']}. {i['nom']} est désigné par un repère rouge.",
-        *formes,
+        *quartier(h["nuit"], choisi),
         angle=34,
         élévation=27,
         distance=28.5,
@@ -82,7 +88,7 @@ fonction dessiner(heure, choisi):
         ciel=h["ciel"],
         ambiance=h["ambiance"],
         tourne=2,
-        étoiles=260 si nuit sinon 0,
+        étoiles=260 si h["nuit"] sinon 0,
         secours=paragraphe("La maquette demande un navigateur avec WebGL."),
         classe="maquette",
     )

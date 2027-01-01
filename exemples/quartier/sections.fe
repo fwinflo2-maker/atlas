@@ -1,0 +1,84 @@
+# Ce qui suit la maquette : les immeubles un par un, le quartier le soir, ce qui
+# reste à vendre.
+depuis atlas importer article, balise, bloc, boîte, cylindre, groupe, lien, paragraphe, pied, scène, section, tableau, titre2, titre3
+depuis composants.maquette importer ARBRES, arbre, immeuble, quartier
+depuis plan importer HEURES, IMMEUBLES, LOGEMENTS, en_francs
+
+# La couleur derrière chaque immeuble, et d'où on le regarde.
+FONDS = {"aube": ("#bfe0ea", 28), "cour": ("#ffd9b8", -32), "ponton": ("#f2b49a", 38), "halle": ("#dfe8c4", -26)}
+
+
+fonction promesse():
+    logements = somme([i["logements"] pour i dans IMMEUBLES.valeurs()])
+    retourner section(
+        titre2(f"{logements} logements, {longueur(ARBRES)} arbres, une lagune."),
+        paragraphe("Les voitures restent à l'entrée. On traverse à pied, on gare son vélo sous l'auvent, et les enfants ont la place pour eux."),
+        classe="promesse",
+    )
+
+
+# Un immeuble seul sur son morceau de pelouse, à la même échelle que les autres.
+fonction portrait(clé, i):
+    fond, angle = FONDS[clé]
+    x, z = i["place"]
+    vue = scène(
+        f"{i['nom']}, {i['étages']} étages",
+        cylindre(2.75, 0.3, place=(0, -0.16, 0), couleur="#9cc777", brillance=0.05),
+        groupe(immeuble(clé, i, faux), place=(-x, 0, -z)),
+        arbre(1.75, 1.5, 0.9, 1),
+        arbre(-1.8, 1.35, 0.7, 2),
+        angle=angle,
+        élévation=17,
+        distance=15,
+        cible=(0, 2, 0),
+        soleil=(5, 6, 6),
+        jour="#fff1dd",
+        force=1.1,
+        ciel="#eaf4ff",
+        ambiance=0.55,
+    )
+    retourner article(
+        vue,
+        bloc(titre3(i["nom"]), paragraphe(f"{i['étages']} étages, {i['logements']} logements"), paragraphe(f"dès {en_francs(i['prix'])}", classe="prix")),
+        style=f"--fond:{fond}",
+    )
+
+
+fonction immeubles():
+    retourner section(titre2("Quatre façons d'y vivre."), bloc([portrait(c, i) pour c, i dans IMMEUBLES.éléments()], classe="rang"), classe="immeubles")
+
+
+fonction le_soir():
+    h = HEURES["nuit"]
+    vue = scène(
+        "La place du quartier, la nuit, fenêtres et lampadaires allumés",
+        *quartier(vrai),
+        angle=-24,
+        élévation=13,
+        distance=15,
+        cible=(0.2, 1.5, 0),
+        soleil=h["soleil"],
+        jour=h["jour"],
+        force=h["force"],
+        ciel=h["ciel"],
+        ambiance=h["ambiance"],
+        étoiles=260,
+    )
+    retourner section(vue, bloc(titre2("Le soir, la place s'allume."), paragraphe("Les panneaux des toits chargent les lampadaires pendant la journée. La nuit, le quartier s'éclaire tout seul.")), classe="soir")
+
+
+fonction restants():
+    lignes = [[IMMEUBLES[c]["nom"], f"{pièces} pièces", étage, f"{surface} m²", en_francs(prix)] pour c, pièces, étage, surface, prix dans LOGEMENTS]
+    retourner section(titre2("Encore libres."), bloc(tableau(["Immeuble", "Taille", "Étage", "Surface", "Prix"], lignes), classe="liste"), classe="restants")
+
+
+fonction venir():
+    retourner pied(
+        titre2("Passez voir la maquette."),
+        bloc(
+            paragraphe("Bureau de vente, route des Pêches, Cotonou", balise("br"), "du mardi au samedi, de 9 h à 18 h"),
+            paragraphe(lien("Revenir en haut", "#haut")),
+            paragraphe("Les Filaos est un quartier inventé. Ce site est un exemple écrit en Feron, avec Atlas.", classe="aveu"),
+        ),
+        classe="venir",
+    )

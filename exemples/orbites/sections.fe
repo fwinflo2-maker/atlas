@@ -1,0 +1,84 @@
+# Ce qui suit le ciel : les vraies tailles, trois planètes de près, les vraies
+# distances.
+depuis astres importer PLANÈTES, durée, nombre
+depuis atlas importer bloc, lien, paragraphe, pied, portion, puces, scène, section, titre2
+depuis composants.ciel importer astre
+
+# Trois portraits : le fond, l'encre, la taille et l'angle de chacun.
+PORTRAITS = [
+    ("saturne", "#2f1d10", "#f6e3b8", 1.75, 18),
+    ("jupiter", "#f0d9b8", "#3d1f10", 2.5, 4),
+    ("terre", "#0b2c63", "#e6f1ff", 2, 12),
+]
+# Rayon de Jupiter dans le dessin ; les sept autres en découlent.
+JUPITER = 2.2
+
+
+# Les huit en rang, du plus proche du Soleil au plus lointain, sans tricher sur
+# leur taille.
+fonction à_l_échelle():
+    formes, x = [], 0
+    pour clé, p dans PLANÈTES.éléments():
+        rayon = JUPITER * p["diamètre"] / PLANÈTES["jupiter"]["diamètre"]
+        # Les anneaux prennent de la place.
+        large = rayon * (1.92 si clé == "saturne" sinon 1.6 si clé == "uranus" sinon 1)
+        x += large
+        formes.ajouter((p, rayon, x))
+        x += large + 0.34
+    milieu = (x - 0.34) / 2
+    vue = scène(
+        "Les huit planètes côte à côte, à la même échelle",
+        *[astre(p, rayon, place=(place - milieu, 0, 0)) pour p, rayon, place dans formes],
+        angle=0,
+        élévation=6,
+        distance=21,
+        soleil=(-5, 4, 8),
+        force=1.3,
+        ciel="#8ea2ff",
+        ambiance=0.16,
+    )
+    noms = puces([p["nom"] pour p dans PLANÈTES.valeurs()], classe="rang")
+    retourner section(
+        bloc(titre2("À la même échelle"), paragraphe("Ici, les tailles sont vraies. Mercure est le grain de sable, tout à gauche."), classe="tete"),
+        vue,
+        noms,
+        classe="echelle",
+    )
+
+
+fonction portrait(clé, fond, encre, rayon, élévation):
+    p = PLANÈTES[clé]
+    vue = scène(f"{p['nom']} vue de près", astre(p, rayon), angle=0, élévation=élévation, distance=11.5, soleil=(-6, 3, 6), force=1.35, ciel="#ffffff", ambiance=0.14, tourne=0)
+    texte_du_portrait = bloc(
+        titre2(p["nom"]),
+        paragraphe(p["phrase"], classe="phrase"),
+        paragraphe(portion(f"{nombre(p['diamètre'])} km"), " de diamètre"),
+        paragraphe(portion(durée(p["année"])), " pour faire le tour du Soleil"),
+    )
+    retourner section(vue, texte_du_portrait, classe="portrait", style=f"--fond:{fond};--encre:{encre}")
+
+
+fonction portraits():
+    retourner [portrait(*p) pour p dans PORTRAITS]
+
+
+# Une barre par planète, longue comme sa vraie distance au Soleil.
+fonction distances():
+    loin = PLANÈTES["neptune"]["distance"]
+    lignes = []
+    pour p dans PLANÈTES.valeurs():
+        longue = arrondir(p["distance"] / loin * 100, 2)
+        lignes.ajouter([portion(p["nom"], classe="nom"), portion(portion(style=f"width:{longue}%"), classe="barre"), portion(f"{nombre(p['distance'])} millions de km")])
+    retourner section(
+        bloc(titre2("Le grand vide"), paragraphe("La distance de chacune au Soleil. Les quatre premières tiennent dans un coin."), classe="tete"),
+        puces(lignes, classe="distances"),
+        classe="vide",
+    )
+
+
+fonction fin():
+    retourner pied(
+        titre2("Et nous, au troisième rang."),
+        paragraphe(lien("Revenir au Soleil", "#haut")),
+        paragraphe("Ce site est un exemple écrit en Feron, avec Atlas. Diamètres, distances et durées sont vrais.", classe="aveu"),
+    )

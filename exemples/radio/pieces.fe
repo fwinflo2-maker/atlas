@@ -7,6 +7,20 @@ COULEURS = {
 }
 PIÈCES = [("La façade", 6500), ("Le haut-parleur", 9000), ("La carte", 14000), ("La batterie", 8000), ("Le dos", 6500)]
 PRIX = 58000
+RÔLES = {
+    "La façade": "porte le cadran et les molettes",
+    "Le haut-parleur": "dix centimètres, en papier",
+    "La carte": "capte, règle et amplifie",
+    "La batterie": "se change sans outil",
+    "Le dos": "tient la poignée et l'antenne",
+}
+FICHE = [
+    ["Poids", "1,4 kg"],
+    ["Écoute sans recharger", "30 heures"],
+    ["Recharge", "USB-C, en 2 heures"],
+    ["Ondes", "FM et moyennes"],
+    ["Pièces vendues pendant", "15 ans"],
+]
 
 
 fonction en_francs(prix):

@@ -1,8 +1,10 @@
-depuis atlas importer Page, paragraphe, titre1
+depuis atlas importer Page, bloc, paragraphe, titre1
 depuis composants.ciel importer Ciel
+depuis sections importer distances, fin, portraits, à_l_échelle
 
 
 # `/?de=saturne` ouvre le site près de Saturne.
 fonction page(demande):
     note = paragraphe("Diamètres, distances et durées sont vrais. Dans le dessin, tailles et orbites sont resserrées pour tenir à l'écran.", classe="note")
-    retourner Page([titre1("Huit voisines"), Ciel(demande.paramètres.obtenir("de", "")), note], titre="Le système solaire")
+    ouverture = bloc(titre1("Huit voisines"), Ciel(demande.paramètres.obtenir("de", "")), note, classe="ouverture", id="haut")
+    retourner Page([ouverture, à_l_échelle(), portraits(), distances(), fin()], titre="Le système solaire")

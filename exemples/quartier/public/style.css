@@ -32,3 +32,44 @@ button { min-height: 2.75rem; border: 0; background: none; color: inherit; font:
   .fiche { bottom: 6.2rem; }
   .maquette { bottom: 16.5rem; top: 9rem; }
 }
+
+/* La suite de la page. */
+section, footer { --marge: clamp(1.25rem, 4vw, 3.5rem); color: #3a1424; }
+h2 { margin: 0; font-size: clamp(2.4rem, 5.4vw, 5.4rem); font-weight: 800; line-height: .94; letter-spacing: -.05em; text-wrap: balance; }
+.promesse { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 2rem 4rem; align-items: end; padding: clamp(5rem, 11vw, 10rem) var(--marge); background: #fdf3dc; }
+.promesse h2 { font-size: clamp(2.8rem, 7.6vw, 8rem); line-height: .88; }
+.promesse p { margin: 0; font-size: 1.25rem; }
+.immeubles { padding: 0 var(--marge) clamp(5rem, 9vw, 8rem); background: #fdf3dc; }
+.rang { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; margin-top: 2.5rem; }
+.rang article { background: var(--fond); border-radius: 1.25rem; overflow: hidden; }
+.rang atlas-scene { height: 29rem; }
+.rang article > div { padding: 0 1.4rem 1.5rem; }
+.rang h3 { margin: 0 0 .2rem; font-size: 1.6rem; font-weight: 800; letter-spacing: -.035em; line-height: 1.05; }
+.rang p { margin: 0; }
+.soir { position: relative; height: 54rem; background: linear-gradient(#0a1430, #27386e); color: #fdf3dc; overflow: hidden; }
+.soir atlas-scene { position: absolute; inset: 0; }
+.soir > div { position: absolute; left: var(--marge); right: var(--marge); top: clamp(3rem, 6vw, 5.5rem); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1.5rem 4rem; pointer-events: none; }
+.soir h2 { max-width: 8em; }
+.soir p { max-width: 21rem; margin: .4rem 0 0; font-size: 1.15rem; }
+.restants { padding: clamp(5rem, 9vw, 8rem) var(--marge); background: #e8825a; }
+.liste { margin-top: 2.5rem; overflow-x: auto; }
+table { width: 100%; min-width: 38rem; border-collapse: collapse; font-size: 1.3rem; }
+th { padding: 0 1rem .8rem 0; font-size: 1rem; font-weight: 600; text-align: left; }
+td { padding: 1.15rem 1rem 1.15rem 0; border-top: 2px solid #3a1424; font-variant-numeric: tabular-nums; }
+td:first-child { font-size: 1.7rem; font-weight: 800; letter-spacing: -.035em; }
+:is(th, td):last-child { padding-right: 0; text-align: right; }
+td:last-child { font-weight: 800; }
+.venir { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 2.5rem 4rem; align-items: end; padding: clamp(5rem, 10vw, 9rem) var(--marge) 3rem; background: #16302b; color: #fdf3dc; }
+.venir h2 { font-size: clamp(2.8rem, 8vw, 8.5rem); line-height: .86; }
+.venir p { margin: 0 0 1rem; font-size: 1.15rem; }
+.venir .aveu { margin: 0; font-size: 1rem; color: #b9cfc2; }
+.venir a { color: inherit; text-underline-offset: .3em; }
+@media (max-width: 66rem) { .rang { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 52rem) {
+  .promesse, .venir { grid-template-columns: minmax(0, 1fr); }
+  .rang atlas-scene { height: 17rem; }
+  .rang article > div { padding: 0 1rem 1.1rem; }
+  .rang h3 { font-size: 1.25rem; }
+  .soir { height: 44rem; }
+  .soir atlas-scene { top: 14rem; }
+}

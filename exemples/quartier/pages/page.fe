@@ -1,8 +1,9 @@
 depuis atlas importer Page, titre1
 depuis composants.maquette importer Visite
+depuis sections importer immeubles, le_soir, promesse, restants, venir
 
 
 # `/?heure=nuit` ouvre la maquette de nuit.
 fonction page(demande):
     visite = Visite(demande.paramètres.obtenir("heure", "soir"))
-    retourner Page([titre1("Habiter entre les arbres et la lagune."), visite], titre="La maquette")
+    retourner Page([titre1("Habiter entre les arbres et la lagune.", id="haut"), visite, promesse(), immeubles(), le_soir(), restants(), venir()], titre="La maquette")

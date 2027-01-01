@@ -76,17 +76,24 @@ fonction dos(coque):
     ]
 
 
-fonction dessiner(c, démontée):
+# Les cinq pièces, ensemble ou écartées.
+fonction la_radio(c, démontée=faux):
     # Où va chaque pièce : ensemble, puis écartée.
     écart = [(0.37, 2.75), (0.12, 1.35), (0.05, 0.05), (-0.1, -1.2), (-0.2, -2.5)]
     z = [e[1] si démontée sinon e[0] pour e dans écart]
-    retourner scène(
-        "Une radio portable en 3D, " + ("ses pièces écartées" si démontée sinon "montée") + f", couleur {c['nom'].minuscules()}. Faites-la tourner en la tirant.",
+    retourner [
         groupe(*façade(c["coque"]), place=(0, 0, z[0]), clé="façade"),
         groupe(*haut_parleur(), place=(-1.05, -0.12, z[1]), taille=1 si démontée sinon 0.8, clé="haut-parleur"),
         groupe(*carte(), place=(0, 0, z[2]), taille=1 si démontée sinon 0.9, clé="carte"),
         groupe(*batterie(), place=(0, -0.3, z[3]), taille=1 si démontée sinon 0.6, clé="batterie"),
         groupe(*dos(c["coque"]), place=(0, 0, z[4]), clé="dos"),
+    ]
+
+
+fonction dessiner(c, démontée):
+    retourner scène(
+        "Une radio portable en 3D, " + ("ses pièces écartées" si démontée sinon "montée") + f", couleur {c['nom'].minuscules()}. Faites-la tourner en la tirant.",
+        *la_radio(c, démontée),
         angle=62 si démontée sinon 24,
         élévation=20 si démontée sinon 10,
         distance=16.5 si démontée sinon 12.5,

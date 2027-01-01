@@ -33,3 +33,47 @@ button { font: inherit; color: inherit; cursor: pointer; }
   .geste { margin: 0; padding-inline: 1.2rem; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* La suite de la page. */
+section, footer { --marge: clamp(1.25rem, 3.5vw, 3rem); }
+h2 { margin: 0; font-size: clamp(2.2rem, 6.6vw, 6.8rem); font-weight: 900; line-height: .92; letter-spacing: -.075em; text-wrap: balance; }
+.ouverte { padding: clamp(4rem, 8vw, 7.5rem) var(--marge) clamp(3rem, 6vw, 5rem); background: #ffe9a3; color: #4a3000; }
+.ouverte atlas-scene { height: 39rem; margin-block: -1rem 1rem; }
+.detachees { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.5rem; margin: 0; padding: 0; list-style: none; }
+.detachees li { display: flex; flex-direction: column; gap: .35rem; padding-top: 1rem; border-top: 3px solid; font-size: .95rem; }
+.piece { font-size: 1.1rem; font-weight: 800; letter-spacing: -.03em; }
+.cout { margin-top: auto; padding-top: .6rem; font-weight: 700; }
+.palette { display: grid; grid-template-columns: 1fr 1fr; }
+.palette article { position: relative; height: 34rem; background: var(--fond); color: var(--encre); }
+.palette atlas-scene { position: absolute; inset: 0; }
+.palette h3 { position: absolute; left: var(--marge); bottom: 1.6rem; margin: 0; font-size: 1.7rem; font-weight: 800; letter-spacing: -.05em; pointer-events: none; }
+.detail { position: relative; height: 50rem; overflow: hidden; background: #0f1748; color: #fff; }
+.detail atlas-scene { position: absolute; inset: 0 0 0 26%; }
+.detail > div { position: absolute; left: var(--marge); top: clamp(3rem, 7vw, 6rem); width: min(44rem, 52%); pointer-events: none; }
+.detail h2 { font-size: clamp(2rem, 5vw, 5rem); line-height: .96; }
+.detail p { max-width: 24rem; margin: 1.75rem 0 0; font-size: 1.1rem; color: #c3ccff; }
+.fiche { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 2rem 4rem; padding: clamp(4rem, 8vw, 7.5rem) var(--marge); background: #fff6e6; color: #22242b; }
+table { width: 100%; border-collapse: collapse; }
+thead { position: absolute; clip-path: inset(50%); }
+td { padding: 1.3rem 0; border-bottom: 3px solid; font-size: 1.1rem; vertical-align: baseline; }
+tr:first-child td { border-top: 3px solid; }
+td:last-child { font-size: clamp(1.15rem, 2.5vw, 2.3rem); font-weight: 800; letter-spacing: -.055em; text-align: right; }
+.emporter { position: relative; overflow: hidden; background: #f2542d; color: #2c0802; }
+.geant { margin: 0; padding-top: 9vw; text-align: center; font-size: 30.5vw; font-weight: 900; line-height: .7; letter-spacing: -.075em; color: #ffc2a6; }
+.fin { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem 2.5rem; padding: 8vw var(--marge) 2.5rem; }
+.fin .geste { display: inline-flex; align-items: center; margin: 0; background: #2c0802; text-decoration: none; }
+.aveu { flex: 1 1 20rem; max-width: 27rem; margin: 0 0 0 auto; font-size: .9rem; }
+@media (max-width: 52rem) {
+  .ouverte atlas-scene { height: 24rem; margin-block: 0; }
+  .detachees { grid-template-columns: 1fr; gap: 0; }
+  .detachees li { padding-block: .9rem; }
+  .cout { margin: 0; padding: 0; }
+  .palette { grid-template-columns: 1fr; }
+  .palette article { height: 21rem; }
+  .detail { height: 42rem; }
+  .detail atlas-scene { inset: 17rem 0 0; }
+  .detail > div { width: auto; right: var(--marge); }
+  .fiche { grid-template-columns: minmax(0, 1fr); }
+  td { font-size: .95rem; }
+  .aveu { margin: 0; }
+}

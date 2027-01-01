@@ -1,0 +1,43 @@
+name: Captures
+
+# Les pages entières des exemples, servies par la version publiée de Feron.
+on:
+  push:
+    branches: ["**"]
+    paths: ["exemples/**", ".github/captures/**", ".github/workflows/captures.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  photographier:
+    strategy:
+      fail-fast: false
+      matrix:
+        site: [radio, quartier, orbites, lampes, traversees, festival, energie, marche]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - name: Prendre Feron et les outils
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p ../feron ../outils captures
+          gh release download -R fwinflo2-maker/feron -p 'feron-*-linux-x64.tar.gz' -O - | tar xz -C ../feron
+          echo "FERON=$(find "$(realpath ../feron)" -type f -name feron | head -1)" >> "$GITHUB_ENV"
+          cp .github/captures/capturer.mjs ../outils/ && cd ../outils && npm i --no-audit --no-fund playwright-core sharp
+      - name: Essayer le site
+        working-directory: exemples/${{ matrix.site }}
+        run: '"$FERON" --version && "$FERON" tester && "$FERON" formater --vérifier'
+      - name: Photographier
+        run: |
+          (cd exemples/${{ matrix.site }} && "$FERON" atlas servir --port 4100) &
+          curl -s --retry 20 --retry-connrefused --retry-delay 1 -o /dev/null http://localhost:4100/
+          node ../outils/capturer.mjs http://localhost:4100/ ${{ matrix.site }} "$PWD/captures"
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: page-${{ matrix.site }}
+          path: captures
