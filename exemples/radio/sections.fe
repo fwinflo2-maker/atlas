@@ -4,19 +4,21 @@ depuis composants.radio importer la_radio
 depuis pieces importer COULEURS, FICHE, PIÈCES, PRIX, RÔLES, en_francs
 
 LUMIÈRE = {"soleil": (5, 6, 8), "force": 1.1, "ambiance": 0.5}
+# La jaune se montre de dos : le soleil passe derrière.
+DE_DOS = {"soleil": (-4, 6, -8), "force": 1.1, "ambiance": 0.5}
 # Chaque couleur se montre sous un autre angle.
 ANGLES = {"corail": (-28, 12), "menthe": (32, 22), "soleil": (205, 14), "encre": (-52, 8)}
 
 
 fonction démontée():
-    vue = scène("La radio jaune, ses cinq pièces écartées", *la_radio(COULEURS["soleil"], vrai), angle=58, élévation=16, distance=14.5, cible=(0, 0.1, 0), **LUMIÈRE)
+    vue = scène("La radio jaune, ses cinq pièces écartées", *la_radio(COULEURS["soleil"], vrai), angle=58, élévation=16, distance=10.4, cible=(0, 0.25, 0), **LUMIÈRE)
     liste = puces([[portion(nom, classe="piece"), portion(RÔLES[nom]), portion(en_francs(prix), classe="cout")] pour nom, prix dans PIÈCES], classe="detachees")
     retourner section(titre2("Rien n'est collé."), vue, liste, classe="ouverte")
 
 
 fonction couleur(clé, c):
     angle, élévation = ANGLES[clé]
-    vue = scène(f"La radio, couleur {c['nom'].minuscules()}", *la_radio(c), angle=angle, élévation=élévation, distance=12.5, cible=(0, 0.3, 0), **LUMIÈRE)
+    vue = scène(f"La radio, couleur {c['nom'].minuscules()}", *la_radio(c), angle=angle, élévation=élévation, distance=10.8, cible=(0, 0.35, 0), **(DE_DOS si clé == "soleil" sinon LUMIÈRE))
     retourner article(vue, titre3(c["nom"]), style=f"--fond:{c['fond']};--encre:{c['encre']}")
 
 
@@ -25,7 +27,7 @@ fonction couleurs():
 
 
 fonction détail():
-    vue = scène("Les molettes et le cadran, de près", *la_radio(COULEURS["encre"]), angle=-30, élévation=18, distance=6.2, cible=(0.55, 0.15, 0.4), **LUMIÈRE)
+    vue = scène("Les molettes et le cadran, de près", *la_radio(COULEURS["encre"]), angle=-30, élévation=18, distance=6.6, cible=(-1.15, 0.1, 0.4), **LUMIÈRE)
     retourner section(vue, bloc(titre2("Une molette, un cran, une station."), paragraphe("Pas d'écran ni de menu. On tourne jusqu'au déclic, et la musique arrive.")), classe="detail")
 
 

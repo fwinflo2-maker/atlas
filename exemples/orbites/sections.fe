@@ -31,17 +31,17 @@ fonction à_l_échelle():
         *[astre(p, rayon, place=(place - milieu, 0, 0)) pour p, rayon, place dans formes],
         angle=0,
         élévation=6,
-        distance=21,
+        distance=13.4,
         soleil=(-5, 4, 8),
         force=1.3,
         ciel="#8ea2ff",
         ambiance=0.16,
     )
-    noms = puces([p["nom"] pour p dans PLANÈTES.valeurs()], classe="rang")
+    noms = [p["nom"] pour p dans PLANÈTES.valeurs()]
     retourner section(
         bloc(titre2("À la même échelle"), paragraphe("Ici, les tailles sont vraies. Mercure est le grain de sable, tout à gauche."), classe="tete"),
         vue,
-        noms,
+        paragraphe(f"De gauche à droite, {', '.joindre(noms[:-1])} et {noms[-1]}.", classe="rang"),
         classe="echelle",
     )
 

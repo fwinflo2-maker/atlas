@@ -12,7 +12,7 @@ const navigateur = await chromium.launch({ channel: "chrome", args: ["--use-angl
 for (const [suite, width, height] of ECRANS) {
   const page = await navigateur.newPage({ viewport: { width, height }, reducedMotion: "reduce" });
   page.on("pageerror", (e) => fautes.push(`${nom}${suite} : ${e.message}`));
-  page.on("console", (m) => ["error", "warning"].includes(m.type()) && !/GPU stall|GL Driver/.test(m.text()) && fautes.push(`${nom}${suite} : ${m.text()}`));
+  page.on("console", (m) => ["error", "warning"].includes(m.type()) && !/GPU stall|GL Driver/.test(m.text()) && !m.location().url.endsWith("/favicon.ico") && fautes.push(`${nom}${suite} : ${m.text()}`));
   await page.goto(adresse, { waitUntil: "load" });
   await page.evaluate(() => document.fonts.ready);
   // La commande qui arrête la scène n'a pas de sens sur une image fixe.

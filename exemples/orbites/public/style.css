@@ -34,7 +34,7 @@ h2 { margin: 0; font-size: clamp(3rem, 8.4vw, 8.5rem); font-weight: 800; font-st
 .tete p { max-width: 21rem; margin: 0 0 .4rem; font-size: 1.15rem; }
 .echelle { padding: clamp(4rem, 8vw, 7rem) var(--marge) clamp(3rem, 5vw, 4.5rem); background: #0b0724; }
 .echelle atlas-scene { height: 32rem; margin-inline: calc(var(--marge) * -1); }
-.rang { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4rem 1.5rem; margin: 0; padding: 0; list-style: none; font-size: 1.25rem; font-stretch: 78%; color: #b9b0ea; }
+.rang { max-width: 40rem; margin: 0; font-size: 1.15rem; color: #b9b0ea; }
 .portrait { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: center; min-height: 44rem; background: var(--fond); color: var(--encre); }
 .portrait:nth-of-type(odd) > atlas-scene { order: 1; }
 .portrait:nth-of-type(odd) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); }
@@ -55,7 +55,6 @@ footer a { color: #ffc64a; text-underline-offset: .3em; font-size: 1.15rem; }
 footer .aveu { max-width: 30rem; color: #b9b0ea; }
 @media (max-width: 52rem) {
   .echelle atlas-scene { height: 15rem; }
-  .rang { justify-content: start; }
   .portrait, .portrait:nth-of-type(odd) { grid-template-columns: minmax(0, 1fr); }
   .portrait:nth-of-type(odd) > atlas-scene { order: 0; }
   .portrait atlas-scene { height: 24rem; }

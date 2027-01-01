@@ -34,18 +34,18 @@ h2, h3 { margin: 0; font-weight: 900; line-height: .9; letter-spacing: -.04em; }
 .jour { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem 2rem; padding-bottom: 1rem; border-bottom: .35rem solid; }
 .jour h2 { font-size: clamp(1.6rem, 3vw, 2.75rem); font-stretch: 150%; }
 .jour p { margin: 0; font-size: 1.25rem; font-weight: 800; }
-.noms { display: flex; flex-wrap: wrap; gap: .1em .45em; margin: 1.75rem 0 0; padding: 0; list-style: none; font-size: clamp(2.6rem, 7.7vw, 7.6rem); font-weight: 900; line-height: .9; letter-spacing: -.045em; font-stretch: 55%; text-transform: lowercase; }
-.noms li:nth-child(even) { font-stretch: 105%; font-size: .74em; line-height: 1.2; }
+.noms { display: flex; flex-wrap: wrap; gap: .1em .45em; margin: 1.75rem 0 0; padding: 0; list-style: none; font-size: clamp(2.6rem, 7.7vw, 7.6rem); font-weight: 900; line-height: .9; letter-spacing: 0; font-stretch: 60%; text-transform: lowercase; }
+.noms li:nth-child(even) { letter-spacing: -.045em; font-stretch: 105%; font-size: .74em; line-height: 1.2; }
 .noms li:nth-child(3) { font-weight: 300; }
 .billets { background: #fff; padding-block: clamp(4rem, 8vw, 7rem); }
-.billets h2 { font-size: clamp(3rem, 11vw, 11rem); font-stretch: 60%; }
+.billets h2 { font-size: clamp(3rem, 11vw, 11rem); font-stretch: 70%; letter-spacing: -.01em; }
 .souches { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 2.5rem; }
 .souches article { display: flex; flex-direction: column; gap: .8rem; padding: 2rem 1.75rem 1.75rem; border-radius: .5rem; background: var(--bleu); color: #fff; mask: radial-gradient(circle 1.1rem at 0 9.5rem, #0000 98%, #000) left / 51% 100% no-repeat, radial-gradient(circle 1.1rem at 100% 9.5rem, #0000 98%, #000) right / 51% 100% no-repeat; }
 .souches h3 { font-size: 1.5rem; }
 .souches p { margin: 0; }
-.souches .prix { padding-bottom: 2.2rem; font-size: clamp(2.4rem, 4.6vw, 4.5rem); font-weight: 900; font-stretch: 70%; line-height: 1; letter-spacing: -.04em; color: var(--soleil); white-space: nowrap; }
+.souches .prix { padding-bottom: 2.2rem; font-size: clamp(2.4rem, 4.6vw, 4.5rem); font-weight: 900; font-stretch: 80%; line-height: 1; letter-spacing: 0; color: var(--soleil); white-space: nowrap; }
 footer { background: var(--bleu); color: #fff; padding-bottom: 2.5rem; }
-.geant { display: flex; justify-content: space-between; margin: 0; font-size: 31vw; font-weight: 900; font-stretch: 62%; line-height: .8; letter-spacing: -.06em; }
+.geant { display: flex; justify-content: space-between; margin: 0; font-size: 29vw; font-weight: 900; font-stretch: 62%; line-height: .8; letter-spacing: -.06em; }
 .geant :nth-child(1) { color: var(--soleil); } .geant :nth-child(2) { color: var(--menthe); } .geant :nth-child(3) { color: var(--rose); }
 .infos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.25rem 3rem; margin-top: 3rem; }
 .infos p { margin: 0; }

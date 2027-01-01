@@ -37,7 +37,7 @@ fonction tarifs():
             vus.ajouter(d["vers"])
             heures = ", ".joindre([x["heure"] pour x dans DÉPARTS si x["vers"] == d["vers"]])
             lignes.ajouter([d["vers"], heures, en_heures(d["durée"]), en_francs(d["prix"])])
-    retourner section(titre2("Un prix par village."), bloc(tableau(["Vers", "Départs", "Traversée", "Aller"], lignes), classe="liste"), classe="tarifs")
+    retourner section(titre2("Un prix par ponton."), bloc(tableau(["Vers", "Départs", "Traversée", "Aller"], lignes), classe="liste"), classe="tarifs")
 
 
 fonction à_bord():

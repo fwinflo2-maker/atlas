@@ -48,7 +48,7 @@ h2 { margin: 0; font-size: clamp(2.2rem, 6.6vw, 6.8rem); font-weight: 900; line-
 .palette atlas-scene { position: absolute; inset: 0; }
 .palette h3 { position: absolute; left: var(--marge); bottom: 1.6rem; margin: 0; font-size: 1.7rem; font-weight: 800; letter-spacing: -.05em; pointer-events: none; }
 .detail { position: relative; height: 50rem; overflow: hidden; background: #0f1748; color: #fff; }
-.detail atlas-scene { position: absolute; inset: 0 0 0 26%; }
+.detail atlas-scene { position: absolute; inset: 0; }
 .detail > div { position: absolute; left: var(--marge); top: clamp(3rem, 7vw, 6rem); width: min(44rem, 52%); pointer-events: none; }
 .detail h2 { font-size: clamp(2rem, 5vw, 5rem); line-height: .96; }
 .detail p { max-width: 24rem; margin: 1.75rem 0 0; font-size: 1.1rem; color: #c3ccff; }
@@ -61,6 +61,7 @@ td:last-child { font-size: clamp(1.15rem, 2.5vw, 2.3rem); font-weight: 800; lett
 .emporter { position: relative; overflow: hidden; background: #f2542d; color: #2c0802; }
 .geant { margin: 0; padding-top: 9vw; text-align: center; font-size: 30.5vw; font-weight: 900; line-height: .7; letter-spacing: -.075em; color: #ffc2a6; }
 .fin { display: flex; flex-wrap: wrap; align-items: center; gap: 1.25rem 2.5rem; padding: 8vw var(--marge) 2.5rem; }
+.prix { white-space: nowrap; }
 .fin .geste { display: inline-flex; align-items: center; margin: 0; background: #2c0802; text-decoration: none; }
 .aveu { flex: 1 1 20rem; max-width: 27rem; margin: 0 0 0 auto; font-size: .9rem; }
 @media (max-width: 52rem) {
